@@ -8,7 +8,7 @@ hide:
 
 <div class="ndev-hero" markdown>
 
-![ndev-kit](resources/images/nDev-logo-large.png)
+![ndev-kit logo](resources/images/nDev-logo-large.png)
 
 **No-code bioimage analysis in napari, from the first image to the final table.**
 

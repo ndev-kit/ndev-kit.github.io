@@ -25,7 +25,7 @@ The default install also puts a shortcut on your desktop, such as
 
 ## Install napari-ndev from the plugin menu
 
-![UI-installation](resources/gifs/ui_installation.gif)
+<video controls muted playsinline preload="none" width="100%" poster="../resources/gifs/ui_installation-poster.png" aria-label="Screen recording: in napari, Plugins, Install/Uninstall Plugins, search for napari-ndev and install it."><source src="resources/gifs/ui_installation.mp4" type="video/mp4"></video>
 
 In napari, go to `Plugins` → `Install/Uninstall Plugins...`. Search for
 `napari-ndev`, and `Install` the most recent version. This can take a few
@@ -34,7 +34,7 @@ done.
 
 ### **[Optional]** Everything else
 
-![Console-installation](resources/gifs/console-full-installation.gif)
+<video controls muted playsinline preload="none" width="100%" poster="../resources/gifs/console-full-installation-poster.png" aria-label="Screen recording: typing the pip install command into napari's console."><source src="resources/gifs/console-full-installation.mp4" type="video/mp4"></video>
 
 The plugin menu installs napari-ndev on its own. For the extra plugins and the
 CZI and LIF readers, open napari's console (the lower left button) and enter
@@ -45,7 +45,7 @@ The CZI and LIF readers are GPL-3 licensed; the rest of napari-ndev is BSD-3.
 
 ### Open the widgets
 
-![Widget opening](resources/gifs/widget-opening.gif)
+<video controls muted playsinline preload="none" width="100%" poster="../resources/gifs/widget-opening-poster.png" aria-label="Screen recording: opening the nDev widgets from the Plugins menu."><source src="resources/gifs/widget-opening.mp4" type="video/mp4"></video>
 
 Go to `Plugins` → `nDev` and click any widget. The `nDev App` holds them all.
 

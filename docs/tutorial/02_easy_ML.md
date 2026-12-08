@@ -30,7 +30,7 @@ One strength of `napari-ndev` is the ability to quickly annotate images and save
 6. Draw signal labels, trying to label 1-10% of the signal in the image, and with a variety of features of the target signal.
 7. Press `Save selected Layers` to save the annotation for future use! It will save into a `Labels` folder in the directory.
 
-![easyml-annotation](screenshots/easyml-annotation.png)
+![Sparse annotation of two primary neurons in napari: brown brush strokes mark background next to the cells and blue strokes trace the neurites and cell edges, in a Labels layer saved with Image Utilities.](screenshots/easyml-annotation.png)
 
 ## Generating a Machine Learning Classifier
 
@@ -51,7 +51,7 @@ We can train and predict with machine learning classifiers on individual images 
 
 As you can see, there is likely some errors that need to be corrected for:
 
-![easyml-viewer](screenshots/easyml-viewercl.png)
+![The APOC widget, Viewer tab, after training an object segmenter on the annotations: the predicted result layer colours each neuron's body and neurites as separate objects.](screenshots/easyml-viewercl.png)
 
 ## Generation of a Feature Set with APOC Widget
 
@@ -64,7 +64,7 @@ To visualize the feature set:
 3. Press `Apply to Selected Image`
 4. Either turn on/off layers to visualize. Or switch napari to `grid` mode.
 
-![easyml-featureset](screenshots/easyml-feature-string.png)
+![The APOC widget, Custom Feature Set tab: the generated feature images (Gaussian blurs, differences and Laplacians of Gaussian at several radii) shown in a napari grid, with the custom feature string and a table of feature importances.](screenshots/easyml-feature-string.png)
 
 Optionally, switch between the different feature sets to try them out. Notice how different a large pixel set is compared to a small one. Let's attempt to generate a custom feature set.
 

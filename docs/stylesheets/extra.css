@@ -48,6 +48,52 @@
   --md-typeset-mark-color: #fed96366;
 }
 
+/* Code colours. The theme's hues, with only their lightness moved until each
+ * reads at 4.5:1 or better on the code background above (WCAG 1.4.3). */
+:root,
+[data-md-color-scheme="default"] {
+  --md-code-fg-color: #1e1e21; /* 13.5:1 */
+  --md-code-hl-constant-color: #634dd6; /* 4.8:1 */
+  --md-code-hl-function-color: #973fa6; /* 4.8:1 */
+  --md-code-hl-keyword-color: #3663b8; /* 4.7:1 */
+  --md-code-hl-number-color: #c22626; /* 4.8:1 */
+  --md-code-hl-special-color: #c6124f; /* 4.8:1 */
+  --md-code-hl-string-color: #1a7347; /* 4.8:1 */
+}
+
+[data-md-color-scheme="slate"] {
+  --md-code-fg-color: #f0f1f2; /* 11.2:1 */
+  --md-code-hl-constant-color: #a194e6; /* 4.8:1 */
+  --md-code-hl-function-color: #ce81dd; /* 4.7:1 */
+  --md-code-hl-keyword-color: #7a9fe4; /* 4.8:1 */
+  --md-code-hl-number-color: #ea8176; /* 4.8:1 */
+  --md-code-hl-special-color: #f2759f; /* 4.7:1 */
+  --md-code-hl-string-color: #30b371; /* 4.7:1 */
+}
+
+/* The API's "property" and "dataclass" labels use the theme's faintest grey
+ * (3.5:1); use the muted grey instead (6.2:1 light, 6.8:1 dark). */
+.md-typeset small.doc-label {
+  opacity: 1; /* (the theme fades labels to 75%, which drops them below 4.5:1) */
+}
+
+.doc-label code {
+  color: var(--md-default-fg-color--light);
+}
+
+/* Code block buttons (copy, ...) are 22.5px; WCAG 2.2 (2.5.8) asks for 24px
+ * when there is not enough space around them. */
+.md-code__button {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+/* Secondary buttons: in dark mode the theme puts muted grey on the rule colour
+ * (3.6:1); use the page's ink (7.9:1). */
+[data-md-color-scheme="slate"] .md-button:not(.md-button--primary) {
+  color: var(--md-default-fg-color);
+}
+
 /* Home page */
 .ndev-hero {
   text-align: center;
@@ -68,4 +114,34 @@
 .ndev-package-meta {
   color: var(--md-default-fg-color--light);
   font-size: 0.8rem;
+}
+
+/* Content tabs (=== "uv" / === "pixi") show keyboard focus only as a change
+ * of text weight; give the focused label a ring like the other controls
+ * (WCAG 2.4.7). The theme pairs inputs and labels by position. */
+.md-typeset .tabbed-set > input:nth-child(1):focus-visible ~ .tabbed-labels > :nth-child(1),
+.md-typeset .tabbed-set > input:nth-child(2):focus-visible ~ .tabbed-labels > :nth-child(2),
+.md-typeset .tabbed-set > input:nth-child(3):focus-visible ~ .tabbed-labels > :nth-child(3),
+.md-typeset .tabbed-set > input:nth-child(4):focus-visible ~ .tabbed-labels > :nth-child(4),
+.md-typeset .tabbed-set > input:nth-child(5):focus-visible ~ .tabbed-labels > :nth-child(5),
+.md-typeset .tabbed-set > input:nth-child(6):focus-visible ~ .tabbed-labels > :nth-child(6),
+.md-typeset .tabbed-set > input:nth-child(7):focus-visible ~ .tabbed-labels > :nth-child(7),
+.md-typeset .tabbed-set > input:nth-child(8):focus-visible ~ .tabbed-labels > :nth-child(8) {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px; /* (inside: the tab strip clips anything outside) */
+  border-radius: 0.1rem;
+}
+
+/* The heading permalink (¶) is the faintest grey (3.1:1); use the muted grey. */
+.md-typeset .headerlink {
+  color: var(--md-default-fg-color--light);
+}
+
+/* Tables from notebook outputs (pandas) are raw HTML, so the theme does not
+ * wrap them to scroll: scroll them in place instead of widening the page
+ * (WCAG 1.4.10). a11y.js makes them reachable with the keyboard. */
+.md-typeset table.dataframe {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }

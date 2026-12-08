@@ -23,7 +23,7 @@ Channels:
 4. WGA + phalloidin (plasma membrane, golgi, and actin)
 5. MitoTracker Deep Red (mitochondria)
 
-![cellpainting-image](screenshots/cellpainting-image.png)
+![Cell Painting image: a dense field of cultured cells in five overlaid fluorescence channels, oval nuclei inside stained cytoplasm, with a gap of empty background. Scale bar 75.](screenshots/cellpainting-image.png)
 
 ## PrimaryNeuron Images
 
@@ -41,7 +41,7 @@ Channels:
 4. DAPI (nuclei)
 5. Oblique (brightfield; not always present, which is ok)
 
-![primary-neuron-image](screenshots/primaryneuron-image.png)
+![Three cultured primary neurons on a dark background, cell bodies with branching neurites in several fluorescence channels; one neuron has a single long process. Scale bar 25.](screenshots/primaryneuron-image.png)
 
 ## NeuralProgenitor Images
 
@@ -59,4 +59,4 @@ Channels:
 2. PAX6-2 (a duplicate of PAX6, due to the way the microscope saves images)
 3. TBR2 (a nuclear transcription factor identifying intermediate progenitor cells)
 
-![neuralprogenitor](screenshots/neuralprogenitor-image.png)
+![Section of developing brain tissue in two channels (green and magenta), with a dense band of labelled cells lining the ventricle on the left that thins out towards the right. Scale bar 200.](screenshots/neuralprogenitor-image.png)

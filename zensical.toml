@@ -14,6 +14,7 @@ repo_url = "https://github.com/ndev-kit"
 copyright = "Copyright &copy; 2023 - 2026 Tim Monko and ndev-kit contributors"
 
 extra_css = ["stylesheets/extra.css"]
+extra_javascript = ["javascripts/a11y.js"]
 
 exclude_docs = """
 _*.py
@@ -145,7 +146,6 @@ pymdownx.betterem = {}
 pymdownx.details = {}
 pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
 pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
-pymdownx.highlight.anchor_linenums = true
 pymdownx.highlight.line_spans = "__span"
 pymdownx.highlight.pygments_lang_class = true
 pymdownx.inlinehilite = {}

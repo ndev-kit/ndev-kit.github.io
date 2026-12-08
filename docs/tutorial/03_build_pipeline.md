@@ -6,7 +6,7 @@ For this workflow, we will be using the `neuralprogenitors` images. Our goal is 
 
 The skills practiced in this tutorial will be used on relatively small, 2D images; however, things are intended to generally transfer to both 3D and higher dimensional datasets.
 
-![neural-progenitor-goal](screenshots/neuralprogenitor-goal.png){ width=50% }
+![Goal of this tutorial: segmented nuclei, each in its own colour, over a greyscale section of developing brain, densest near the ventricular edge. Scale bar 50.](screenshots/neuralprogenitor-goal.png){ width=50% }
 
 ## Annotating regions of interest with Image Utilities
 
@@ -20,7 +20,7 @@ The skills practiced in this tutorial will be used on relatively small, 2D image
 8. Rotate the shape into an area of interest.
 9. Finally, with the `Shapes` layer highlighted. Click the `Save Selected Layers` button in the `Image Utilities Widget`
 
-![Shape](screenshots/neuralprogenitor-shape.png)
+![A rectangle drawn with a Shapes layer across the developing cortex, from the ventricle outwards, saved as a region of interest with Image Utilities.](screenshots/neuralprogenitor-shape.png)
 
 ## Using the napari-assistant to generate a workflow
 
@@ -31,7 +31,7 @@ The skills practiced in this tutorial will be used on relatively small, 2D image
 5. If you need help reaching the goal (of quality segmentation of the nuclei), try out some of the hints.
 6. When you are satisfied with what the workflow. Click the `Save and load ...` button -> `Export workflow to file` and save the .yaml file produced.
 
-![napari-assistant](screenshots/neuralprogenitor-assistant.png)
+![The napari-assistant panel of operation categories (remove noise, filter, binarize, label, measure and more) beside the result of Voronoi-Otsu labelling: coloured nuclei along the ventricle.](screenshots/neuralprogenitor-assistant.png)
 
 ### Hints
 
