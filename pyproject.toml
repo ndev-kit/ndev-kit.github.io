@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pre-commit"]
+dev = ["pre-commit", "pytest"]
 
 [project.urls]
 "Bug Tracker" = "https://github.com/ndev-kit/ndev-kit.github.io/issues"

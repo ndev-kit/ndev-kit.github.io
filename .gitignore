@@ -12,3 +12,5 @@ docs/.cache/
 docs/packages/*.md
 docs/examples/**/*.md
 docs/examples/**/*_files/
+
+__pycache__/

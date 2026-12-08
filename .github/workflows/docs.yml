@@ -32,6 +32,9 @@ jobs:
       - name: Generate package and notebook pages
         run: uv run python docs/_gen.py
 
+      - name: Check every public name has API docs
+        run: uv run pytest tests
+
       - name: Build
         run: |
           uv run zensical build --clean --strict
