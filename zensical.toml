@@ -85,6 +85,8 @@ link = "https://pypi.org/project/napari-ndev/"
 [project.theme]
 favicon = "resources/images/nDev-icon.svg"
 logo = "resources/images/nDev-icon.svg"
+font.text = "IBM Plex Sans" # as napari-quarto-theme
+font.code = "IBM Plex Mono"
 features = [
   "content.code.annotate",
   "content.code.copy",

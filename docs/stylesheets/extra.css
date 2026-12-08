@@ -1,17 +1,51 @@
-/* ndev-kit colours: the teal and green of the logo. */
+/* ndev-kit colours.
+ *
+ * Page colours (ground, ink, muted, rule, raised) come from napari's Quarto
+ * theme (github.com/TimMonko/napari-quarto-theme, _brand.yml), so this site
+ * sits with the other napari sites. The hues come from the ndev-kit logo:
+ * navy #26283d for the header, magenta #fe29f9 and cyan #46fefe for links,
+ * darkened or softened until they read at WCAG AA (4.5:1) on the page.
+ */
 :root,
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #1d7a74;
-  --md-primary-fg-color--light: #2a9d94;
-  --md-primary-fg-color--dark: #145a55;
-  --md-accent-fg-color: #5a9a2f;
+  --md-primary-fg-color: #26283d; /* logo navy */
+  --md-primary-fg-color--light: #464157;
+  --md-primary-fg-color--dark: #1b1c2b;
+  --md-primary-bg-color: #f7f7f7;
+
+  --md-default-bg-color: #f7f7f7; /* ground */
+  --md-default-fg-color: #1e1e21; /* ink */
+  --md-default-fg-color--light: #5c5c5c; /* muted */
+  --md-default-fg-color--lighter: #8d8c8a;
+  --md-default-fg-color--lightest: #dddad8; /* rule */
+  --md-code-bg-color: #ebe7e6; /* raised */
+
+  --md-typeset-a-color: #b4189f; /* logo magenta, 5.5:1 */
+  --md-accent-fg-color: #006f6e; /* logo cyan, darkened: 5.6:1 */
+  --md-accent-fg-color--transparent: #006f6e1a;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #145a55;
-  --md-primary-fg-color--light: #1d7a74;
-  --md-primary-fg-color--dark: #0e403c;
-  --md-accent-fg-color: #9bd66b;
+  --md-primary-fg-color: #26283d;
+  --md-primary-fg-color--light: #464157;
+  --md-primary-fg-color--dark: #1b1c2b;
+  --md-primary-bg-color: #f0f1f2;
+
+  --md-default-bg-color: #1b1c21;
+  --md-default-fg-color: #f0f1f2;
+  --md-default-fg-color--light: #9ca4af;
+  --md-default-fg-color--lighter: #6b7380;
+  --md-default-fg-color--lightest: #424a54;
+  --md-code-bg-color: #2e333e;
+
+  --md-typeset-a-color: #7ae6e6; /* logo cyan, softened: 11.6:1 */
+  --md-accent-fg-color: #ff7af9; /* logo magenta, lightened: 7.6:1 */
+  --md-accent-fg-color--transparent: #ff7af91a;
+}
+
+/* Highlighted text (==mark==) in the logo's yellow */
+:root {
+  --md-typeset-mark-color: #fed96366;
 }
 
 /* Home page */
