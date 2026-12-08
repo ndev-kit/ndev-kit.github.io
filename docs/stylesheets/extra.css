@@ -158,3 +158,9 @@
 [data-md-color-scheme="slate"] {
   --md-accent-bg-color: #1b1c21;
 }
+
+/* The header logo: the theme takes one file, so swap in the dark version
+ * (lavender frame) on the dark scheme. */
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../resources/images/ndev-kit-icon-dark.svg");
+}
