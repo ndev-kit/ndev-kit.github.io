@@ -1,0 +1,2754 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="No-code bioimage analysis in napari, from the first image to the final table">
+      
+      
+      
+        <link rel="canonical" href="https://ndev-kit.github.io/tutorial/01_example_pipeline/">
+      
+      
+      
+        <link rel="prev" href="../00_setup/">
+      
+      
+        <link rel="next" href="../02_easy_ML/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../resources/images/ndev-kit-icon-light.svg">
+      <meta name="generator" content="zensical-0.1.1">
+    
+    
+      
+        <title>Example Pipeline Tutorial - ndev-kit</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.ebb7f775.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,500,500i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="ndev-kit" class="md-header__button md-logo" aria-label="ndev-kit" data-md-component="logo">
+      
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ndev-kit
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Example Pipeline Tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/ndev-kit" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ndev-kit
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/" class="md-tabs__link">
+          
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../packages/" class="md-tabs__link">
+          
+  
+  Packages
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  API
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../BINA_poster/" class="md-tabs__link">
+        
+  
+  Poster
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ndev-kit" class="md-nav__button md-logo" aria-label="ndev-kit" data-md-component="logo">
+      
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
+
+    </a>
+    ndev-kit
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ndev-kit" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ndev-kit
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../beginner_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beginner setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../widget_further_info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Further Info
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorials
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tutorials
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  I2K 2024 workshop
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  I2K 2024 workshop
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Setup for Tutorial
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Example Pipeline Tutorial
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Example Pipeline Tutorial
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#image-utilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Image Utilities
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Image Utilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#investigate-the-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Investigate the images
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-workflow-widget-for-batch-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using the Workflow Widget for Batch Processing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Using the Workflow Widget for Batch Processing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Workflow notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measure-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measure Widget
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measure Widget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-measuring-in-python-generally-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How measuring in Python generally works
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initial-batch-measurement-with-the-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Initial Batch Measurement with the Widget
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grouping-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Grouping the data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Make observations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_easy_ML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Easy Machine Learning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_build_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Build your own Workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/utilities/image_utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image Utilities
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/workflow/workflow_napari-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generating workflows with napari
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/workflow/workflow_widget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow Widget
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/workflow/workflow_scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scripting a Workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/measure/measure_widget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Measure Widget
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../packages/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Packages
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Packages
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Applications
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Applications
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packages/napari-ndev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  napari-ndev
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Libraries
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Libraries
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packages/ndevio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ndevio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packages/nbatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  nbatch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packages/platemapper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  platemapper
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plugins
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Plugins
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packages/ndev-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ndev-workflows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packages/ndev-themes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ndev-themes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ndevio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ndevio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/nbatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  nbatch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/platemapper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  platemapper
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BINA_poster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Poster
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#image-utilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Image Utilities
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Image Utilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#investigate-the-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Investigate the images
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-workflow-widget-for-batch-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using the Workflow Widget for Batch Processing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Using the Workflow Widget for Batch Processing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Workflow notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measure-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measure Widget
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measure Widget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-measuring-in-python-generally-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How measuring in Python generally works
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initial-batch-measurement-with-the-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Initial Batch Measurement with the Widget
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grouping-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Grouping the data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Make observations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../00_setup/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    I2K 2024 workshop
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="example-pipeline-tutorial">Example Pipeline Tutorial<a class="headerlink" href="#example-pipeline-tutorial" title="Permanent link">&para;</a></h1>
+<p>The goal of this example pipeline is to get the user familiar with working with <code>napari-ndev</code> for batch processing and reproducibility (view <code>Image Utilities</code> and <code>Workflow Widget</code>). In addition, this example pipeline thoroughly explains the <code>Measure Widget</code>, since this is a shared use across many pipelines.</p>
+<p>This Example Pipeline does not cover how <code>napari-ndev</code> is used for high-throughput annotations, the machine learning tools (<code>APOC Widget</code>), and designing your own workflows. This information will instead be covered in the interactive tutorials that follow.</p>
+<h2 id="image-utilities">Image Utilities<a class="headerlink" href="#image-utilities" title="Permanent link">&para;</a></h2>
+<p>We are going to start with the <code>Image Utilities</code> widget in order to concatenate the <a href="../00_setup/#cellpainting-images">CellPainting images</a>. This will show a common use of the Image Utilities plugin, wherein various file formats can be managed and saved in to a common OME-TIFF format, including channel names and physical pixel scaling.</p>
+<video controls muted playsinline preload="none" width="100%" poster="../screenshots/batch-concatenate-poster.png" aria-label="Screen recording: concatenating the five channel files of each CellPainting image with the Image Utilities widget, in batch."><source src="../screenshots/batch-concatenate.mp4" type="video/mp4"></video>
+
+<ol>
+<li><code>Choose Directory</code> selects where images will be saved.</li>
+<li><code>Select files</code> individual or multiple files can be selected. Select the first 5 images (representing the 5 channels of 1 image).</li>
+<li>
+<p><code>Metadata</code> dropdown. We will add in names to save the channels with, according to information that is useful. This could be the fluorophore (e.g. Hoescht 33342) or other identifying information (e.g. nuclei).</p>
+<ol>
+<li><code>Channel Name(s)</code>: copy and paste <code>['H33342', 'conA', 'SYTO14', 'WGA_Phall', 'MitoTDR']</code>. The format you want to use is a list <code>[]</code> of strings <code>'a','b','etc.'</code></li>
+<li><code>Scale, ZYX</code>. Set Y and X to <code>0.656</code>. Z will be ignored since images are 2D.</li>
+</ol>
+</li>
+<li>
+<p><code>Batch Concat.</code> Pressing this button will iterate through all files in the folder, selecting them in groups of 5 (i.e. the number of original files selected) and then saving them with the above parameters.</p>
+</li>
+</ol>
+<h3 id="investigate-the-images">Investigate the images<a class="headerlink" href="#investigate-the-images" title="Permanent link">&para;</a></h3>
+<p><img alt="napari with the Image Utilities widget: a concatenated Cell Painting image is open as five channel layers, the widget lists the channel names H33342, conA, SYTO14, WGA_Phall and MitoTDR with the scale, and reports that the files in the directory were batch concatenated." src="../screenshots/image-concatenation.png" /></p>
+<p>If you want to investigate the raw images press <code>Open File(s)</code> this will open the original images with their known scale <code>(1,1,1)</code>. Each image will open as grayscale, and will not be layered.</p>
+<p>Now, investigate your concatenated images. Go to <code>Select Files</code> and find the folder <code>ConcatenatedImages</code> inside the <code>Choose Directory</code> previously chosen. Select the first image and <code>Open File(s)</code>. This time, the images will be open to the scale we set <code>(0,0.656,0.656)</code> and with a default layering and pseudo-coloring. This is how all images get passed down throughout the plugin.</p>
+<h2 id="example-workflow">Example workflow<a class="headerlink" href="#example-workflow" title="Permanent link">&para;</a></h2>
+<p>Once images are in a format that is helpful for analysis, we can proceed with other widgets. This does mean that some images do not need to be processed with the <code>Image Utilities</code> Widget; for example, some microscopes properly incorporate scale and channel names into the image metadata. For this tutorial, we are going to use the <code>Workflow Widget</code> to pre-process, segment, and label features of the image with a pre-made custom workflow file (see <code>cellpainting\scripting_workflow.ipynb</code> to see how). The intent of the <code>Workflow Widget</code> is to <em>easily</em> reproduce This custom workflow was designed initially with the <code>napari-assistant</code> which will be explored further in the following tutorial sections.</p>
+<p>The goal for this workflow is to segment the nucleus, cell area (based on a voronoi tessellation of the nuclei), cytoplasm (cell area - nucleus), and the nucleoli. We will later measure the properties of these objects using the <code>Measure Widget</code>.</p>
+<p><img alt="Four label images made by the workflow from one Cell Painting image: whole cells, cytoplasm with the nuclei cut out, nuclei, and nucleoli, each object in its own colour." src="../screenshots/workflow-goals.png" /></p>
+<h2 id="using-the-workflow-widget-for-batch-processing">Using the Workflow Widget for Batch Processing<a class="headerlink" href="#using-the-workflow-widget-for-batch-processing" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>Image Directory</code> choose the <code>ConcatenatedImages</code> found in the previous parent folder.\</li>
+<li><code>Result Directory</code> create a folder to save the output images into.</li>
+<li><code>Workflow File</code> navigate to <code>scripted_cellpainting_workflow.yaml</code></li>
+</ol>
+<p>Now, you will now see the UI automatically update to show the <code>roots</code> (input images of the Workflow file). Furthermore, these <code>roots</code> will be populated by the channel names of the images in the chosen directory. In this workflow there are three root images required: (1) <code>Root 0: cyto_membrane</code> is <code>WGA_Phall</code>, (2) <code>Root 1: nuclei</code> is <code>H33342</code>, and (3) <code>Root 2: nucleoli</code> is <code>SYTO14</code>.</p>
+<p><img alt="The Workflow widget after a batch run on 10 images, Roots tab: root 0 cyto-membrane is set to the WGA_Phall channel, root 1 nuclei to H33342, and root 2 nucleoli to SYTO14." src="../screenshots/workflow-roots.png" /></p>
+<p>Next, switch to the <code>Tasks</code> tab. In this tab, the <code>leaves</code> or workflow tasks that sit at the terminals of task tree are automatically selected. However, we are also interested in visualizing the nuclei. So, hold control or command on your keyboard and also click <code>nuclei-labels</code> to add this task to the batch workflow. If all workflow tasks you are interested in are represented as <code>leaves</code> than you can even skip this tab!</p>
+<p><img alt="The Workflow widget, Tasks tab: of the workflow's twelve tasks, cell-labels, cyto-labels, nuclei-labels and nucleoli-labels are selected to be saved." src="../screenshots/workflow-tasks.png" /></p>
+<p>Finally, press <code>Batch Workflow</code>. The <code>Image Directory</code> will be iterated through with the workflow. The Progress Bar will show updates and a log file will be saved to show the input parameters and progress of the batch processing, including any possible errors.</p>
+<h3 id="workflow-notes">Workflow notes<a class="headerlink" href="#workflow-notes" title="Permanent link">&para;</a></h3>
+<p>Just as we selected an additional task for the workflow, <em>any number</em> of tasks can be acquired from the workflow <em>and</em> if <code>Keep Original Images</code> is checked, these will also be saved in the resulting batch processed images. As such, the workflow widget can also be used to easily visualize intermediate steps of the Workflow to investigate how something was achieved and share that information. Below, napari is showing <em>every</em> original channel and <em>every</em> task in this workflow as a grid in napari; all of this is saved into one single file.</p>
+<p><img alt="napari in grid mode showing the original channels and the output of every task in the workflow, for one image." src="../screenshots/workflow-all.png" /></p>
+<p><strong>Coming Soon:</strong> the ability to use layers in the workflow as roots to do single image Workflows and adding them into napari immediately!</p>
+<h2 id="measure-widget">Measure Widget<a class="headerlink" href="#measure-widget" title="Permanent link">&para;</a></h2>
+<p>The <code>Measure Widget</code> provides the ability to measure images in batch, group important information, and even utilize metadata to map sample treatments and conditions. This widget is the newest addition the <code>napari-ndev</code>, in part because it has taken me a long time to conceptualize how to make image measurements accessible in batch, so I am particularly looking for usage feedback. For detailed usage instructions see the <a href="../../examples/measure/measure_widget.ipynb"><code>Measure Widget</code> Example</a>.</p>
+<h3 id="how-measuring-in-python-generally-works">How measuring in Python generally works<a class="headerlink" href="#how-measuring-in-python-generally-works" title="Permanent link">&para;</a></h3>
+<p>It is often most helpful to represent a segmented image as 'labels'. Labels (including the <code>Labels Layer</code> in napari) have a pseudocolor scheme where each label (i.e. object) has a specific value, and that value is represented by a color. When these labels are then measured, each label object is measured independently and represented in one row. With few objects of interest in low-throughput processes, this can make sense, but, a label image with 100 objects will result in a spreadsheet with 100 rows. Accordingly, even measuring 10 images with 100 objects each leads to 1000 rows. To many scientists, these are both small object numbers and small image numbers, so you can imagine how quickly and easily datasets can be in the hundreds of thousands or millions of rows.</p>
+<p>Furthermore, many many properties of images can be labeled, from area (which is scaled properly throughout this plugin to real units), to perimeter, to solidity, to sphericity. Thus, measuring label properties in Python <em>generally</em> requires knowledge of python to make sense of this long multi-variate data. Especially when it comes to grouping data by treatments or doing counts or other aggregating functions on any measurement of the labels.</p>
+<p>The <code>Measure Widget</code> seeks to address the most common usability cases for high-throughput analyses by providing <strong>human readable</strong> outputs. Furthermore, treatment metadata mapping can easily be shared from a more advanced researcher to a novice, for reproducibility of more involved analyses.</p>
+<h3 id="initial-batch-measurement-with-the-widget">Initial Batch Measurement with the Widget<a class="headerlink" href="#initial-batch-measurement-with-the-widget" title="Permanent link">&para;</a></h3>
+<p><img alt="The Measure widget, Region Props tab: label, image and output directories set, cell, cyto, nuclei and nucleoli labels selected with intensity images, and the properties label, area, intensity mean and solidity ticked. Measuring 10 images is done." src="../screenshots/measure-batch-settings.png" /></p>
+<ol>
+<li><code>Label Directory</code>: Select the directory containing the Labels you desire to measure -- in this case choose the directory from the <code>Workflow Widget</code>. This image file can contain any number of labels (or non-labels, but those should not be measured). Channels will populate both <code>Label Image</code> select and <code>Intensity Images</code>.</li>
+<li><code>Image Directory</code>: An <em><strong>Optional</strong></em> directory -- choose the <code>ConcatenatedImages</code> directory to populate the original channel images to the <code>Intensity Images</code> select box.</li>
+<li><code>Region Directory</code>: Another <em><strong>Optional</strong></em> directory intended for 'ROI'/Region of Interest labels -- not used for this pipeline.</li>
+<li><code>Label image</code>: Using multi-selection, select <code>cell-labels</code>, <code>cyto-labels</code>, and <code>nuclei-labels</code>. We will measure <em>each</em> object in each image.</li>
+<li><code>Intensity images</code>: Using multi-selection, select <code>nucleoli-labels</code> (to measure the number of nucleoli inside the label), <code>conA</code> and <code>mitoTDR</code> (to measure the underlying intensity of the channel on the label).</li>
+<li><code>Region Props</code>. This is a list of the measurements for each label. For this example, at least select <code>label</code>, <code>area</code>, <code>intensity_mean</code> and <code>solidity</code>. <code>label</code> is the identity, and is recommended to always be checked. Otherwise you can measure shape features like area, eccentricity, and solidity or you can measure intensity features like the mean, max, min, etc. Note, that measuring something like the <code>intensity max</code> of an intensity image that represents an ROI serves as a means to identify if it is inside (i.e. the value of the ROI) or outside (i.e. 0) the region.</li>
+<li>At this point, you could hit the Measure button and it will measure all label channels in each image in batch. However, for this example we also want to add some identification and treatment data to the output. This example data comes from wells with no treatment, so we will generate some ourselves to explain the concept, but this should be straightforward enough to apply to your own data. To use the <code>ID Regex</code> and <code>Tx Map</code> tags we use dictionaries of key: value pairs where the key becomes the column name, and the value contains the regular expression to search for.</li>
+<li><code>ID Regex</code> tab. This dictionary extracts information from the filename with regular expression patterns. These data all come from <code>plate1</code> but if we had multiple plates we could extract the plate number with the following regex <code>r'(plate\d{1,2})-'</code> whatever is inside the <code>()</code> is considered the 'group' that gets returned. In this case we can provide the dictionary to return the identifying number of the plate and the well position. We specifically need the well position in order to map it to the treatment map. Copy and paste this into <code>ID Regex</code></li>
+</ol>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="p">{</span>
+</span><span id="__span-0-2">    <span class="s1">'plate'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'plate(\d{1,3})_'</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="s1">'well'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'_(\w+?)_site'</span><span class="p">,</span>
+</span><span id="__span-0-4">    <span class="s1">'site'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'_site(\d{1,3})_'</span><span class="p">,</span>
+</span><span id="__span-0-5"><span class="p">}</span>
+</span></code></pre></div>
+<p><img alt="The Measure widget, ID Regex tab: for the example ID plate1_A14_site1_Ch1, a dictionary of regular expressions pulls out the plate, well and site." src="../screenshots/measure-batch-id-regex.png" /></p>
+<ol>
+<li><code>Tx Map</code> tab. This dictionary maps well positions to an overall platemap. This time, the key remains the column identification, but then another dictionary is used to map the treatments inside, see below for example. The platemap is expected to be of standard configuration, but can include wells that are not imaged. First press 'Update Treatment ID Choices' to use the previous regex for Well ID. Select <code>well</code> for <code>Treatment ID</code> and <code>384</code> for <code>Number of Wells</code>. We are going to pretend the platemap has the following treatments:</li>
+</ol>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><span class="p">{</span>
+</span><span id="__span-1-2">    <span class="s1">'media'</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-1-3">        <span class="s1">'HBSS'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A1:C24'</span><span class="p">],</span>
+</span><span id="__span-1-4">        <span class="s1">'DMEM'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'D1:F24'</span><span class="p">],</span>
+</span><span id="__span-1-5">    <span class="p">},</span>
+</span><span id="__span-1-6">    <span class="s1">'treatment'</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-1-7">        <span class="s1">'control'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A12:P14'</span><span class="p">],</span>
+</span><span id="__span-1-8">        <span class="s1">'drug'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A15:P18'</span><span class="p">],</span>
+</span><span id="__span-1-9">    <span class="p">}</span>
+</span><span id="__span-1-10"><span class="p">}</span>
+</span></code></pre></div>
+<p><img alt="The Measure widget's ID Regex tab (this screenshot repeats the one above rather than showing the Tx Map tab)." src="../screenshots/measure-batch-tx-map.png" /></p>
+<ol>
+<li>Press the <code>Measure</code> button! We have all the options set to richly annotate our data with identifying info and treatments... in batch!</li>
+</ol>
+<h3 id="grouping-the-data">Grouping the data<a class="headerlink" href="#grouping-the-data" title="Permanent link">&para;</a></h3>
+<p>Navigate to the <code>Output Directory</code> and find the <code>measure_props...csv</code> for your data! You can see each measure for each label, but it's hard to read interpret this way.</p>
+<table>
+<thead>
+<tr>
+<th>label_name</th>
+<th>id</th>
+<th>site</th>
+<th>well</th>
+<th>plate</th>
+<th>label</th>
+<th>area</th>
+<th>intensity_mean-nucleoli-labels</th>
+<th>intensity_mean-conA</th>
+<th>intensity_mean-MitoTDR</th>
+<th>solidity</th>
+<th>row</th>
+<th>column</th>
+<th>media</th>
+<th>treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cell-labels</td>
+<td>plate1_A14_site1_Ch1__0__plate1_A14_site1_Ch1</td>
+<td>1</td>
+<td>A14</td>
+<td>1</td>
+<td>1</td>
+<td>1469.167104</td>
+<td>0.7454598711189221</td>
+<td>256.04100761570004</td>
+<td>295.11511423550087</td>
+<td>0.7832071576049552</td>
+<td>A</td>
+<td>14</td>
+<td>HBSS</td>
+<td>control</td>
+</tr>
+<tr>
+<td>cell-labels</td>
+<td>plate1_A14_site1_Ch1__0__plate1_A14_site1_Ch1</td>
+<td>1</td>
+<td>A14</td>
+<td>1</td>
+<td>2</td>
+<td>505.6448000000001</td>
+<td>0.089361702</td>
+<td>407.0757446808511</td>
+<td>389.1506382978723</td>
+<td>0.9767248545303407</td>
+<td>A</td>
+<td>14</td>
+<td>HBSS</td>
+<td>control</td>
+</tr>
+<tr>
+<td>cell-labels</td>
+<td>plate1_A14_site1_Ch1__0__plate1_A14_site1_Ch1</td>
+<td>1</td>
+<td>A14</td>
+<td>1</td>
+<td>3</td>
+<td>336.092416</td>
+<td>1.2586427656850192</td>
+<td>233.87580025608196</td>
+<td>326.2509603072983</td>
+<td>0.9455205811138013</td>
+<td>A</td>
+<td>14</td>
+<td>HBSS</td>
+<td>control</td>
+</tr>
+</tbody>
+</table>
+<p>Instead, we want to group the data by useful metrics. Navigate to the <code>Grouping</code> tab. Select the output <code>measure_props...csv</code> for <code>Measured Data Path</code>; the selection is interpreted to fill the remaining information in the tab. If we include the <code>id</code> name in our grouping column, then it will summarize each individual image. If you then also select other identifying information, like site, well, plate, etc. then this information will be kept in the summarized file. Ultimately, data will be grouped by the most fine-grained group (in this case, each image, aka the <code>id</code>). So, if you wanted to <em>just</em> know differences between treatments you could do group only by <code>treatment</code>; <strong>caution</strong> this hides your raw data and just reduces the information to the aggregate function.</p>
+<p>For this pipeline, we are going to group by: id, label_name (which label channel it is), site, well, plate, media, and treatment. This will summarize the data by <code>id</code> at the finest (each file), but preserve all that metadata. Then, we keep <code>Count Column</code> set to <code>label</code> so that it counts the number of each object in the image. Finally, we are going to aggregate other measured features. Select <code>Aggregation Columns</code>: <code>intensity_mean-conA</code> (to measure the intensity of ER) and <code>intensity_mean_MitoTDR</code> (mitochondria), and <code>area</code> (to compare the size of each object). Then observe how the there are multiple <code>Aggregation Functions</code> that by default is set to <code>mean</code>.</p>
+<p>Next, <code>check</code> <code>Pivot Wider</code>. This will place each individual label channel in the columns, rather than replicating in rows. This is generally more human-readable and familiar for non-coding statistical work.</p>
+<p>Finally, press <code>Group Measurements</code> button! You now have the output dataset.</p>
+<p><img alt="The Grouping tab: a measured CSV selected, grouping by id, site, well and plate, counting labels, and aggregating area and intensity columns by mean, with Pivot Wider ticked." src="../screenshots/measure-group-settings.png" /></p>
+<h3 id="make-observations">Make observations<a class="headerlink" href="#make-observations" title="Permanent link">&para;</a></h3>
+<p>One of the best parts of summarizing your data is quickly checking for quality control. Investigate <code>measure_props...grouped.csv</code></p>
+<ol>
+<li>Do we get the same number of rows that we would expect? (hint, it should be the number of images, with how we grouped)</li>
+<li>Are there the same number of nuclei as cytoplasms in each image? Should there be?</li>
+<li>Is the intensity of a certain marker localized more to the cytoplasm or the nucleus?</li>
+<li>Is the are of the whole cell larger than the cytoplasm and nucleus alone? Does nucleus + cytoplasm = cell?</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">id</th>
+<th style="text-align: right;">site</th>
+<th style="text-align: left;">well</th>
+<th style="text-align: right;">plate</th>
+<th style="text-align: left;">media</th>
+<th style="text-align: left;">treatment</th>
+<th style="text-align: left;">label_count</th>
+<th style="text-align: left;">label_count.1</th>
+<th style="text-align: left;">label_count.2</th>
+<th style="text-align: left;">area_mean</th>
+<th style="text-align: left;">area_mean.1</th>
+<th style="text-align: left;">area_mean.2</th>
+<th style="text-align: left;">intensity_mean-MitoTDR_mean</th>
+<th style="text-align: left;">intensity_mean-MitoTDR_mean.1</th>
+<th style="text-align: left;">intensity_mean-MitoTDR_mean.2</th>
+<th style="text-align: left;">intensity_mean-conA_mean</th>
+<th style="text-align: left;">intensity_mean-conA_mean.1</th>
+<th style="text-align: left;">intensity_mean-conA_mean.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">nan</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: left;">nan</td>
+<td style="text-align: right;">nan</td>
+<td style="text-align: left;">nan</td>
+<td style="text-align: left;">nan</td>
+<td style="text-align: left;">cell-labels</td>
+<td style="text-align: left;">cyto-labels</td>
+<td style="text-align: left;">nuclei-labels</td>
+<td style="text-align: left;">cell-labels</td>
+<td style="text-align: left;">cyto-labels</td>
+<td style="text-align: left;">nuclei-labels</td>
+<td style="text-align: left;">cell-labels</td>
+<td style="text-align: left;">cyto-labels</td>
+<td style="text-align: left;">nuclei-labels</td>
+<td style="text-align: left;">cell-labels</td>
+<td style="text-align: left;">cyto-labels</td>
+<td style="text-align: left;">nuclei-labels</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_A14_site1_Ch1__0__plate1_A14_site1_Ch1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">A14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">HBSS</td>
+<td style="text-align: left;">control</td>
+<td style="text-align: left;">79.0</td>
+<td style="text-align: left;">79.0</td>
+<td style="text-align: left;">79.0</td>
+<td style="text-align: left;">1458.3978094177216</td>
+<td style="text-align: left;">1214.6478728101267</td>
+<td style="text-align: left;">243.74993660759498</td>
+<td style="text-align: left;">325.2266947462635</td>
+<td style="text-align: left;">307.7767026467916</td>
+<td style="text-align: left;">412.45047953549573</td>
+<td style="text-align: left;">283.3011895008876</td>
+<td style="text-align: left;">264.05000585134076</td>
+<td style="text-align: left;">377.55476585283094</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_A14_site2_Ch1__0__plate1_A14_site2_Ch1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">A14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">HBSS</td>
+<td style="text-align: left;">control</td>
+<td style="text-align: left;">92.0</td>
+<td style="text-align: left;">92.0</td>
+<td style="text-align: left;">92.0</td>
+<td style="text-align: left;">1270.5623624347827</td>
+<td style="text-align: left;">1015.8361933913045</td>
+<td style="text-align: left;">254.74487930434788</td>
+<td style="text-align: left;">335.0570967957602</td>
+<td style="text-align: left;">319.5738507170695</td>
+<td style="text-align: left;">405.50202331367353</td>
+<td style="text-align: left;">273.7174073017615</td>
+<td style="text-align: left;">256.90458122232934</td>
+<td style="text-align: left;">349.3471722687742</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_B13_site1_Ch1__0__plate1_B13_site1_Ch1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">B13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">HBSS</td>
+<td style="text-align: left;">control</td>
+<td style="text-align: left;">59.0</td>
+<td style="text-align: left;">59.0</td>
+<td style="text-align: left;">59.0</td>
+<td style="text-align: left;">1805.06988040678</td>
+<td style="text-align: left;">1502.4123834576274</td>
+<td style="text-align: left;">302.6574969491526</td>
+<td style="text-align: left;">308.182553594441</td>
+<td style="text-align: left;">295.40835758750995</td>
+<td style="text-align: left;">377.9935857420644</td>
+<td style="text-align: left;">292.5031657524073</td>
+<td style="text-align: left;">274.4186976700165</td>
+<td style="text-align: left;">391.6966321932782</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_B13_site2_Ch1__0__plate1_B13_site2_Ch1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">B13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">HBSS</td>
+<td style="text-align: left;">control</td>
+<td style="text-align: left;">71.0</td>
+<td style="text-align: left;">71.0</td>
+<td style="text-align: left;">71.0</td>
+<td style="text-align: left;">1558.5194041690143</td>
+<td style="text-align: left;">1291.1595267605635</td>
+<td style="text-align: left;">267.3598774084507</td>
+<td style="text-align: left;">299.17016394582697</td>
+<td style="text-align: left;">285.23325714705294</td>
+<td style="text-align: left;">363.05445180651634</td>
+<td style="text-align: left;">305.7340276405519</td>
+<td style="text-align: left;">284.01603790001866</td>
+<td style="text-align: left;">406.23380996542903</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_C12_site1_Ch1__0__plate1_C12_site1_Ch1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">C12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">HBSS</td>
+<td style="text-align: left;">control</td>
+<td style="text-align: left;">127.0</td>
+<td style="text-align: left;">127.0</td>
+<td style="text-align: left;">127.0</td>
+<td style="text-align: left;">1203.229621417323</td>
+<td style="text-align: left;">944.5570237480316</td>
+<td style="text-align: left;">258.67259766929135</td>
+<td style="text-align: left;">343.52778951543183</td>
+<td style="text-align: left;">329.7049438466621</td>
+<td style="text-align: left;">398.5256715321834</td>
+<td style="text-align: left;">283.1283666399538</td>
+<td style="text-align: left;">270.7264526431119</td>
+<td style="text-align: left;">333.90274822634825</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_C12_site2_Ch1__0__plate1_C12_site2_Ch1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">C12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">HBSS</td>
+<td style="text-align: left;">control</td>
+<td style="text-align: left;">124.0</td>
+<td style="text-align: left;">124.0</td>
+<td style="text-align: left;">124.0</td>
+<td style="text-align: left;">1166.5923096774195</td>
+<td style="text-align: left;">921.3840805161292</td>
+<td style="text-align: left;">245.20822916129035</td>
+<td style="text-align: left;">348.5899736336976</td>
+<td style="text-align: left;">331.9816108022042</td>
+<td style="text-align: left;">415.9173276097387</td>
+<td style="text-align: left;">287.77845139732943</td>
+<td style="text-align: left;">273.9409912708669</td>
+<td style="text-align: left;">343.3100275440203</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_D16_site1_Ch1__0__plate1_D16_site1_Ch1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">D16</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">DMEM</td>
+<td style="text-align: left;">drug</td>
+<td style="text-align: left;">137.0</td>
+<td style="text-align: left;">137.0</td>
+<td style="text-align: left;">137.0</td>
+<td style="text-align: left;">1136.5299405547446</td>
+<td style="text-align: left;">848.7231084379563</td>
+<td style="text-align: left;">287.80683211678837</td>
+<td style="text-align: left;">324.09437073563026</td>
+<td style="text-align: left;">314.2939434267824</td>
+<td style="text-align: left;">361.2811199284404</td>
+<td style="text-align: left;">341.1003129872079</td>
+<td style="text-align: left;">326.6836244548794</td>
+<td style="text-align: left;">397.2258103183944</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_D16_site2_Ch1__0__plate1_D16_site2_Ch1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">D16</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">DMEM</td>
+<td style="text-align: left;">drug</td>
+<td style="text-align: left;">126.0</td>
+<td style="text-align: left;">126.0</td>
+<td style="text-align: left;">126.0</td>
+<td style="text-align: left;">1220.6002488888892</td>
+<td style="text-align: left;">932.7191263492065</td>
+<td style="text-align: left;">287.88112253968256</td>
+<td style="text-align: left;">305.43130665340715</td>
+<td style="text-align: left;">298.09709415581307</td>
+<td style="text-align: left;">335.4623238823955</td>
+<td style="text-align: left;">334.3002097571851</td>
+<td style="text-align: left;">323.0418712295005</td>
+<td style="text-align: left;">381.9689568813829</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_E18_site1_Ch1__0__plate1_E18_site1_Ch1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">E18</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">DMEM</td>
+<td style="text-align: left;">drug</td>
+<td style="text-align: left;">147.0</td>
+<td style="text-align: left;">147.0</td>
+<td style="text-align: left;">147.0</td>
+<td style="text-align: left;">1054.613018122449</td>
+<td style="text-align: left;">800.8962803809525</td>
+<td style="text-align: left;">253.71673774149664</td>
+<td style="text-align: left;">345.9989260804927</td>
+<td style="text-align: left;">335.50803523526207</td>
+<td style="text-align: left;">383.15517282809606</td>
+<td style="text-align: left;">296.09051609563323</td>
+<td style="text-align: left;">283.99028924506246</td>
+<td style="text-align: left;">339.21053128779465</td>
+</tr>
+<tr>
+<td style="text-align: left;">plate1_E18_site2_Ch1__0__plate1_E18_site2_Ch1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">E18</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">DMEM</td>
+<td style="text-align: left;">drug</td>
+<td style="text-align: left;">174.0</td>
+<td style="text-align: left;">173.0</td>
+<td style="text-align: left;">174.0</td>
+<td style="text-align: left;">894.9381222988507</td>
+<td style="text-align: left;">649.1033999537573</td>
+<td style="text-align: left;">249.56520165517242</td>
+<td style="text-align: left;">351.5135374204032</td>
+<td style="text-align: left;">347.28641992275476</td>
+<td style="text-align: left;">370.0639647086021</td>
+<td style="text-align: left;">282.8140508927973</td>
+<td style="text-align: left;">276.74482673528496</td>
+<td style="text-align: left;">304.67453165821416</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../00_setup/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Setup for Tutorial">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Setup for Tutorial
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../02_easy_ML/" class="md-footer__link md-footer__link--next" aria-label="Next: Easy Machine Learning">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Easy Machine Learning
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2023 - 2026 Tim Monko and ndev-kit contributors
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/ndev-kit" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://pypi.org/project/napari-ndev/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../../javascripts/a11y.js"></script>
+      
+    
+  </body>
+</html>
