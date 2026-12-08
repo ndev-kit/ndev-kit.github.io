@@ -1,5 +1,9 @@
-# Poster and slide from BINA 2024 in Madison, WI
+# High-throughput image processing with napari-ndev for the generalizable quantification of neurodevelopment
 
-![BINA-Slide](resources/2024-BINA-slide.png)
+Poster and slide from BINA 2024 in Madison, WI.
 
-<embed src="https://timmonko.github.io/napari-ndev/resources/2024-BINA-poster-final.pdf" type="application/pdf" width="100%" height="600px" />
+![BINA slide](resources/2024-BINA-slide.png)
+
+<embed src="resources/2024-BINA-poster-final.pdf" type="application/pdf" width="100%" height="600px" />
+
+[Download the poster (PDF)](resources/2024-BINA-poster-final.pdf)
