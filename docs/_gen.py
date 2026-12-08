@@ -158,13 +158,26 @@ def packages_index(rows: list[tuple[Package, dict]]) -> str:
     return (
         GENERATED_NOTE
         + '# Packages\n\n'
-        'ndev-kit is a set of small packages that each do one job. Install '
-        '`napari-ndev` to get all of them, or pick the ones you need: every '
-        'library works from a script, with no napari and no Qt.\n\n'
+        'ndev-kit is a set of small packages that each do one job. '
+        '`napari-ndev` is the application; the others can be installed on '
+        'their own, and each works from a script. nbatch and platemapper do '
+        'not need napari at all.\n\n'
         '<div class="grid cards" markdown>\n\n'
         + '\n'.join(cards)
         + '\n</div>\n'
+        + RETIRED
     )
+
+
+RETIRED = """
+## Retired
+
+- **[ndev-sampledata](https://github.com/ndev-kit/ndev-sampledata)**: archived.
+  The sample data now ships with ndevio (`File` → `Open Sample`).
+- **[ndev-settings](https://github.com/ndev-kit/ndev-settings)**: no longer
+  developed. ndev-kit packages keep their settings in napari's own plugin
+  preferences.
+"""
 
 
 def generate_packages() -> list[Path]:

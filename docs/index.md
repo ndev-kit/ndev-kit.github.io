@@ -38,7 +38,7 @@ processing a whole experiment in batch.
     treatments from a plate map or the file name, and get one tidy table.
 
 Every step that runs from a widget also runs from Python: the widgets are thin
-layers over libraries that have no napari and no Qt in them.
+layers over libraries you can call from a script, with no viewer open.
 
 ## The packages
 
@@ -48,8 +48,7 @@ layers over libraries that have no napari and no Qt in them.
 
     ---
 
-    The whole kit in one install, with the *nDev App* that gathers the
-    widgets in one place.
+    The application: the *nDev App* gathers the widgets in one place.
 
 -   :lucide-file-image: **[ndevio](packages/ndevio.md)**
 

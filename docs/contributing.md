@@ -16,7 +16,7 @@ Three rules shape every package:
 
     | Layer | Packages |
     | --- | --- |
-    | Everything in one install | napari-ndev |
+    | The application | napari-ndev |
     | One job each | ndevio, platemapper, ndev-workflows |
     | Shared foundations | nbatch, ndev-themes |
 
