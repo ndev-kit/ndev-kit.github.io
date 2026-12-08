@@ -84,6 +84,7 @@ link = "https://pypi.org/project/napari-ndev/"
 # Theme
 
 [project.theme]
+custom_dir = "overrides" # main.html: a Dark Reader lock
 favicon = "resources/images/nDev-icon.svg"
 logo = "resources/images/nDev-icon.svg"
 font.text = "IBM Plex Sans" # as napari-quarto-theme

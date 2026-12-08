@@ -145,3 +145,16 @@
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* The primary button (Install) is the darkest thing on the light page; in
+ * dark mode make it the lightest: the logo's lavender with navy text
+ * (11.5:1). On hover the theme fills buttons with the accent colour, so give
+ * that the page colour for text (8.1:1 on the pink). */
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  background-color: #d6d2e0;
+  border-color: #d6d2e0;
+  color: #26283d;
+}
+[data-md-color-scheme="slate"] {
+  --md-accent-bg-color: #1b1c21;
+}
