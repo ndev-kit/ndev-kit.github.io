@@ -48,3 +48,4 @@ default = { features = ["dev"], solve-group = "default" }
 gen = { cmd = "python docs/_gen.py", description = "Write the package and notebook pages" }
 serve = { cmd = "zensical serve", depends-on = ["gen"], description = "Preview the site" }
 build = { cmd = "zensical build --clean --strict", depends-on = ["gen"], description = "Build the site" }
+test = { cmd = "pytest tests", description = "Check every public name has API docs" }
