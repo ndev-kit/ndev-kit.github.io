@@ -20,9 +20,9 @@
   --md-default-fg-color--lightest: #dddad8; /* rule */
   --md-code-bg-color: #ebe7e6; /* raised */
 
-  --md-typeset-a-color: #b4189f; /* logo magenta, 5.5:1 */
-  --md-accent-fg-color: #006f6e; /* logo cyan, darkened: 5.6:1 */
-  --md-accent-fg-color--transparent: #006f6e1a;
+  --md-typeset-a-color: #665a99; /* muted violet, the dark links darkened: 5.6:1 (4.9:1 on code) */
+  --md-accent-fg-color: #8a4f86; /* muted plum, the dark hover darkened: 5.5:1 */
+  --md-accent-fg-color--transparent: #8a4f861a;
 }
 
 [data-md-color-scheme="slate"] {
@@ -38,9 +38,9 @@
   --md-default-fg-color--lightest: #424a54;
   --md-code-bg-color: #2e333e;
 
-  --md-typeset-a-color: #7ae6e6; /* logo cyan, softened: 11.6:1 */
-  --md-accent-fg-color: #ff7af9; /* logo magenta, lightened: 7.6:1 */
-  --md-accent-fg-color--transparent: #ff7af91a;
+  --md-typeset-a-color: #b4a7e3; /* muted lavender: 7.8:1 (underlined, so it need not differ from text) */
+  --md-accent-fg-color: #d9a0d6; /* muted logo magenta: 8.1:1 */
+  --md-accent-fg-color--transparent: #d9a0d61a;
 }
 
 /* Highlighted text (==mark==) in the logo's yellow */
