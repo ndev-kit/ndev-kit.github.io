@@ -2083,7 +2083,7 @@
 <p>The goal of this tutorial is to get a user familiar with generating ROI annotations and building your own workflows. Unlike the <a href="../01_example_pipeline/">Example Pipeline Tutorial</a>, this tutorial just provides raw images and hints on how to progress.</p>
 <p>For this workflow, we will be using the <code>neuralprogenitors</code> images. Our goal is to segment the PAX6 and TBR2 channels. We also specifically want to make an ROI that is 200 microns wide on each image, and bin a specific region of the brand (the specifics beyond the scope and necessity of this tutorial). Later, we will use these labels to count only the ones inside the region of interest.</p>
 <p>The skills practiced in this tutorial will be used on relatively small, 2D images; however, things are intended to generally transfer to both 3D and higher dimensional datasets.</p>
-<p><img alt="neural-progenitor-goal" src="../screenshots/neuralprogenitor-goal.png" width="50%" /></p>
+<p><img alt="Goal of this tutorial: segmented nuclei, each in its own colour, over a greyscale section of developing brain, densest near the ventricular edge. Scale bar 50." src="../screenshots/neuralprogenitor-goal.png" width="50%" /></p>
 <h2 id="annotating-regions-of-interest-with-image-utilities">Annotating regions of interest with Image Utilities<a class="headerlink" href="#annotating-regions-of-interest-with-image-utilities" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Load in one of the neural progenitor images from <code>ConcatenatedImages</code> using the <code>Image Utilities</code> widget.</li>
@@ -2096,7 +2096,7 @@
 <li>Rotate the shape into an area of interest.</li>
 <li>Finally, with the <code>Shapes</code> layer highlighted. Click the <code>Save Selected Layers</code> button in the <code>Image Utilities Widget</code></li>
 </ol>
-<p><img alt="Shape" src="../screenshots/neuralprogenitor-shape.png" /></p>
+<p><img alt="A rectangle drawn with a Shapes layer across the developing cortex, from the ventricle outwards, saved as a region of interest with Image Utilities." src="../screenshots/neuralprogenitor-shape.png" /></p>
 <h2 id="using-the-napari-assistant-to-generate-a-workflow">Using the napari-assistant to generate a workflow<a class="headerlink" href="#using-the-napari-assistant-to-generate-a-workflow" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Open the <code>napari-assistant</code> by navigating in the toolbar to <code>Plugins</code> -&gt; <code>Assistant (napari-assistant)</code></li>
@@ -2106,7 +2106,7 @@
 <li>If you need help reaching the goal (of quality segmentation of the nuclei), try out some of the hints.</li>
 <li>When you are satisfied with what the workflow. Click the <code>Save and load ...</code> button -&gt; <code>Export workflow to file</code> and save the .yaml file produced.</li>
 </ol>
-<p><img alt="napari-assistant" src="../screenshots/neuralprogenitor-assistant.png" /></p>
+<p><img alt="The napari-assistant panel of operation categories (remove noise, filter, binarize, label, measure and more) beside the result of Voronoi-Otsu labelling: coloured nuclei along the ventricle." src="../screenshots/neuralprogenitor-assistant.png" /></p>
 <h3 id="hints">Hints<a class="headerlink" href="#hints" title="Permanent link">&para;</a></h3>
 <details class="tip">
 <summary>How to label</summary>
@@ -2275,6 +2275,8 @@
     
     
       <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../../javascripts/a11y.js"></script>
       
     
   </body>

@@ -2063,25 +2063,25 @@ screenshots.</p>
 <div class="tabbed-block">
 <p><a href="https://docs.astral.sh/uv/getting-started/installation/">Install uv</a>,
 then install napari-ndev as a tool, with napari's own command alongside:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="s2">"napari-ndev[all]"</span><span class="w"> </span>--with-executables-from<span class="w"> </span>napari
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1">uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="s2">"napari-ndev[all]"</span><span class="w"> </span>--with-executables-from<span class="w"> </span>napari
 </span></code></pre></div>
 <p>Open napari with the nDev App:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>napari-ndev
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1">napari-ndev
 </span></code></pre></div>
 <p>To update later:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>upgrade<span class="w"> </span>napari-ndev
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1">uv<span class="w"> </span>tool<span class="w"> </span>upgrade<span class="w"> </span>napari-ndev
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p><a href="https://pixi.sh/latest/installation/">Install pixi</a>, then make a folder
 for napari-ndev and install it there:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pixi<span class="w"> </span>init<span class="w"> </span>napari-ndev
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>napari-ndev
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>pixi<span class="w"> </span>add<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>pixi<span class="w"> </span>add<span class="w"> </span>--pypi<span class="w"> </span><span class="s2">"napari-ndev[all]"</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1">pixi<span class="w"> </span>init<span class="w"> </span>napari-ndev
+</span><span id="__span-3-2"><span class="nb">cd</span><span class="w"> </span>napari-ndev
+</span><span id="__span-3-3">pixi<span class="w"> </span>add<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
+</span><span id="__span-3-4">pixi<span class="w"> </span>add<span class="w"> </span>--pypi<span class="w"> </span><span class="s2">"napari-ndev[all]"</span>
 </span></code></pre></div>
 <p>Open napari with the nDev App, from that folder:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pixi<span class="w"> </span>run<span class="w"> </span>napari-ndev
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1">pixi<span class="w"> </span>run<span class="w"> </span>napari-ndev
 </span></code></pre></div>
 <p>To update later: <code>pixi update</code>. The <code>pixi.lock</code> in the folder records
 every version, so you can rebuild the same environment on another
@@ -2121,18 +2121,18 @@ of date.</p>
 through <a href="https://github.com/bioio-devs/bioio">bioio</a>. For other formats add
 the matching bioio reader, for example
 <a href="https://github.com/bioio-devs/bioio-bioformats">bioio-bioformats</a>:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="s2">"napari-ndev[all]"</span><span class="w"> </span>--with-executables-from<span class="w"> </span>napari<span class="w"> </span>--with<span class="w"> </span>bioio-bioformats
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pixi<span class="w"> </span>add<span class="w"> </span>--pypi<span class="w"> </span>bioio-bioformats
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1">uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="s2">"napari-ndev[all]"</span><span class="w"> </span>--with-executables-from<span class="w"> </span>napari<span class="w"> </span>--with<span class="w"> </span>bioio-bioformats
+</span><span id="__span-5-2">pixi<span class="w"> </span>add<span class="w"> </span>--pypi<span class="w"> </span>bioio-bioformats
 </span></code></pre></div>
 <p>The CZI and LIF readers (<code>bioio-czi</code>, <code>bioio-lif</code>) are GPL-3 licensed; the
 rest of napari-ndev is BSD-3.</p>
 <h2 id="for-development">For development<a class="headerlink" href="#for-development" title="Permanent link">&para;</a></h2>
 <p>Clone the package you want to work on and let pixi or uv make the
 environment from its <code>pyproject.toml</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ndev-kit/napari-ndev
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">cd</span><span class="w"> </span>napari-ndev
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>pixi<span class="w"> </span>run<span class="w"> </span>napari-ndev<span class="w">   </span><span class="c1"># or: uv run napari-ndev</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w">   </span><span class="c1"># or: uv run pytest</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ndev-kit/napari-ndev
+</span><span id="__span-6-2"><span class="nb">cd</span><span class="w"> </span>napari-ndev
+</span><span id="__span-6-3">pixi<span class="w"> </span>run<span class="w"> </span>napari-ndev<span class="w">   </span><span class="c1"># or: uv run napari-ndev</span>
+</span><span id="__span-6-4">pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>dev<span class="w"> </span><span class="nb">test</span><span class="w">   </span><span class="c1"># or: uv run pytest</span>
 </span></code></pre></div>
 <p><a href="../contributing/">Contributing</a> has the rest.</p>
 
@@ -2268,6 +2268,8 @@ environment from its <code>pyproject.toml</code>:</p>
     
     
       <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../javascripts/a11y.js"></script>
       
     
   </body>

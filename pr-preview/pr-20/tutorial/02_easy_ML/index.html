@@ -2066,7 +2066,7 @@
 <li>Draw signal labels, trying to label 1-10% of the signal in the image, and with a variety of features of the target signal.</li>
 <li>Press <code>Save selected Layers</code> to save the annotation for future use! It will save into a <code>Labels</code> folder in the directory.</li>
 </ol>
-<p><img alt="easyml-annotation" src="../screenshots/easyml-annotation.png" /></p>
+<p><img alt="Sparse annotation of two primary neurons in napari: brown brush strokes mark background next to the cells and blue strokes trace the neurites and cell edges, in a Labels layer saved with Image Utilities." src="../screenshots/easyml-annotation.png" /></p>
 <h2 id="generating-a-machine-learning-classifier">Generating a Machine Learning Classifier<a class="headerlink" href="#generating-a-machine-learning-classifier" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Open the <code>APOC Widget</code></li>
@@ -2084,7 +2084,7 @@
 <li><code>Predict using classifier on selected layers</code> button to add the results immediately to the viewer.</li>
 </ol>
 <p>As you can see, there is likely some errors that need to be corrected for:</p>
-<p><img alt="easyml-viewer" src="../screenshots/easyml-viewercl.png" /></p>
+<p><img alt="The APOC widget, Viewer tab, after training an object segmenter on the annotations: the predicted result layer colours each neuron's body and neurites as separate objects." src="../screenshots/easyml-viewercl.png" /></p>
 <h2 id="generation-of-a-feature-set-with-apoc-widget">Generation of a Feature Set with APOC Widget<a class="headerlink" href="#generation-of-a-feature-set-with-apoc-widget" title="Permanent link">&para;</a></h2>
 <p>We now want to tune up the feature set. Check out the <code>features</code> of the originally selected feature set. If you reselect the classifier file (after selecting any other arbitrary file) a new popup will appear with a table displaying the value of each feature.</p>
 <p>To visualize the feature set:</p>
@@ -2094,7 +2094,7 @@
 <li>Press <code>Apply to Selected Image</code></li>
 <li>Either turn on/off layers to visualize. Or switch napari to <code>grid</code> mode.</li>
 </ol>
-<p><img alt="easyml-featureset" src="../screenshots/easyml-feature-string.png" /></p>
+<p><img alt="The APOC widget, Custom Feature Set tab: the generated feature images (Gaussian blurs, differences and Laplacians of Gaussian at several radii) shown in a napari grid, with the custom feature string and a table of feature importances." src="../screenshots/easyml-feature-string.png" /></p>
 <p>Optionally, switch between the different feature sets to try them out. Notice how different a large pixel set is compared to a small one. Let's attempt to generate a custom feature set.</p>
 <ol>
 <li>Switch to <code>custom</code> in the <code>feature set</code> dropdown.</li>
@@ -2246,6 +2246,8 @@
     
     
       <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../../javascripts/a11y.js"></script>
       
     
   </body>
