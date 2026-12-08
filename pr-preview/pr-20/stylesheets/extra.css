@@ -20,9 +20,9 @@
   --md-default-fg-color--lightest: #dddad8; /* rule */
   --md-code-bg-color: #ebe7e6; /* raised */
 
-  --md-typeset-a-color: #b4189f; /* logo magenta, 5.5:1 */
-  --md-accent-fg-color: #006f6e; /* logo cyan, darkened: 5.6:1 */
-  --md-accent-fg-color--transparent: #006f6e1a;
+  --md-typeset-a-color: #665a99; /* muted violet, the dark links darkened: 5.6:1 (4.9:1 on code) */
+  --md-accent-fg-color: #8a4f86; /* muted plum, the dark hover darkened: 5.5:1 */
+  --md-accent-fg-color--transparent: #8a4f861a;
 }
 
 [data-md-color-scheme="slate"] {
@@ -38,9 +38,9 @@
   --md-default-fg-color--lightest: #424a54;
   --md-code-bg-color: #2e333e;
 
-  --md-typeset-a-color: #7ae6e6; /* logo cyan, softened: 11.6:1 */
-  --md-accent-fg-color: #ff7af9; /* logo magenta, lightened: 7.6:1 */
-  --md-accent-fg-color--transparent: #ff7af91a;
+  --md-typeset-a-color: #b4a7e3; /* muted lavender: 7.8:1 (underlined, so it need not differ from text) */
+  --md-accent-fg-color: #d9a0d6; /* muted logo magenta: 8.1:1 */
+  --md-accent-fg-color--transparent: #d9a0d61a;
 }
 
 /* Highlighted text (==mark==) in the logo's yellow */
@@ -114,43 +114,6 @@
 .ndev-package-meta {
   color: var(--md-default-fg-color--light);
   font-size: 0.8rem;
-}
-
-/* The steps of the pipeline, on the home page */
-.ndev-steps > ol {
-  counter-reset: step;
-  list-style: none;
-  margin-left: 0;
-  padding-left: 0;
-}
-
-.ndev-steps > ol > li {
-  counter-increment: step;
-  margin-left: 0;
-  padding-left: 2.6rem;
-  position: relative;
-}
-
-.ndev-steps > ol > li::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 0.1rem;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 50%;
-  background: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
-  font-weight: 700;
-  text-align: center;
-  line-height: 1.8rem;
-}
-
-/* In dark mode a navy circle disappears into the page: use the logo's cyan,
- * with the page colour for the number (11.6:1). */
-[data-md-color-scheme="slate"] .ndev-steps > ol > li::before {
-  background: var(--md-typeset-a-color);
-  color: var(--md-default-bg-color);
 }
 
 /* Content tabs (=== "uv" / === "pixi") show keyboard focus only as a change
