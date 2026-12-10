@@ -41,17 +41,39 @@ jobs:
           number=$(cat "$RUNNER_TEMP/artifact/pr-number")
           [[ "$number" =~ ^[0-9]+$ ]] || { echo "invalid PR number: $number"; exit 1; }
           echo "number=$number" >> "$GITHUB_OUTPUT"
+      # Several PRs' builds often finish together (a pushed stack, or a merge
+      # that retargets the PRs above it), so retry the push when gh-pages moved.
       - id: preview
-        uses: rossjrw/pr-preview-action@v1
-        with:
-          action: deploy
-          source-dir: ${{ runner.temp }}/artifact/site
-          pr-number: ${{ steps.pr.outputs.number }}
-          comment: false # its own comment only works on pull_request events
+        name: Copy the site to gh-pages/pr-preview/pr-N/
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          dir="pr-preview/pr-$NUMBER"
+          pages="$RUNNER_TEMP/gh-pages"
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin gh-pages
+            rm -rf "$pages" && git worktree prune
+            git worktree add --quiet --detach "$pages" FETCH_HEAD
+            rm -rf "${pages:?}/$dir" && mkdir -p "$pages/$dir"
+            cp -r "$RUNNER_TEMP/artifact/site/." "$pages/$dir/"
+            git -C "$pages" add -A "$dir"
+            git -C "$pages" diff --cached --quiet && break
+            git -C "$pages" commit -qm "Deploy the docs preview of PR $NUMBER"
+            git -C "$pages" push origin HEAD:gh-pages && break
+            [ "$attempt" = 5 ] && exit 1
+            sleep $((RANDOM % 10 + 5))
+          done
+          owner=${GITHUB_REPOSITORY_OWNER,,}
+          repo=${GITHUB_REPOSITORY#*/}
+          base="https://$owner.github.io/"
+          [ "${repo,,}" = "$owner.github.io" ] || base="$base$repo/"
+          echo "url=$base$dir/" >> "$GITHUB_OUTPUT"
       - uses: marocchino/sticky-pull-request-comment@v3.0.5
         with:
           header: docs-preview
           number_force: ${{ steps.pr.outputs.number }}
           message: |
-            Docs preview: ${{ steps.preview.outputs.preview-url }}
+            Docs preview: ${{ steps.preview.outputs.url }}
             <sub>Built from ${{ github.event.workflow_run.head_sha }}.</sub>
