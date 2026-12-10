@@ -1873,7 +1873,7 @@ welcome; open them on the repository of the package they concern.</p>
   A widget only gathers the inputs and shows the result.</li>
 <li>
 <p><strong>Each package does one job.</strong> A package may depend on the ones below it,
-  never on its neighbours:</p>
+  never on one above it:</p>
 <table>
 <thead>
 <tr>
@@ -1887,8 +1887,12 @@ welcome; open them on the repository of the package they concern.</p>
 <td>napari-ndev</td>
 </tr>
 <tr>
-<td>One job each</td>
-<td>ndevio, platemapper, ndev-workflows</td>
+<td>Workflows</td>
+<td>ndev-workflows</td>
+</tr>
+<tr>
+<td>Images and plates</td>
+<td>ndevio, platemapper</td>
 </tr>
 <tr>
 <td>Shared foundations</td>
@@ -1904,14 +1908,17 @@ welcome; open them on the repository of the package they concern.</p>
 </li>
 </ul>
 <h2 id="working-on-a-package">Working on a package<a class="headerlink" href="#working-on-a-package" title="Permanent link">&para;</a></h2>
-<p>Every package uses <a href="https://docs.astral.sh/uv/">uv</a> and the <code>src</code> layout:</p>
+<p>Every package uses the <code>src</code> layout, and works with
+<a href="https://docs.astral.sh/uv/">uv</a>:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ndev-kit/&lt;package&gt;
 </span><span id="__span-0-2"><span class="nb">cd</span><span class="w"> </span>&lt;package&gt;
 </span><span id="__span-0-3">uv<span class="w"> </span>sync
 </span><span id="__span-0-4">uv<span class="w"> </span>run<span class="w"> </span>pytest
 </span></code></pre></div>
-<p>Open a pull request from a branch of your fork. The tests run on Windows,
-macOS and Linux, and a change in behaviour needs a test.</p>
+<p>(platemapper and ndev-themes keep their test tools in a <code>testing</code> extra:
+<code>uv run --extra testing pytest</code>.)</p>
+<p>Open a pull request from a branch of your fork. The tests run on every pull
+request, and a change in behaviour needs a test.</p>
 <h2 id="working-on-this-site">Working on this site<a class="headerlink" href="#working-on-this-site" title="Permanent link">&para;</a></h2>
 <p>The site is built with <a href="https://zensical.org">Zensical</a>. Package pages and
 notebook pages are generated first, by <code>docs/_gen.py</code>:</p>
@@ -1924,8 +1931,9 @@ notebook pages are generated first, by <code>docs/_gen.py</code>:</p>
 <li>A <strong>package page</strong> is that package's <code>README.md</code> as released on PyPI. To
   change one, edit the README in the package's own repository.</li>
 <li>An <strong>API page</strong> is generated from the docstrings of the released package.
-  To add a package, add it to <code>pyproject.toml</code> and write a page in
-  <code>docs/api/</code> that names the module.</li>
+  To add a package, add it to <code>pyproject.toml</code>, write a page in <code>docs/api/</code>
+  that names the module, and list the page in the <code>nav</code> of <code>zensical.toml</code>.
+  <code>pixi run test</code> checks that every public name is documented.</li>
 <li>An <strong>example</strong> is a notebook in <code>docs/examples/</code>, shown with the outputs
   saved in it. Run the notebook before committing it.</li>
 </ul>

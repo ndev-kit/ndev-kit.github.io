@@ -1901,10 +1901,11 @@ processing a whole experiment in batch.</p>
 </div>
 <h2 id="what-you-can-do-with-it">What you can do with it<a class="headerlink" href="#what-you-can-do-with-it" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Open almost any microscopy file.</strong> <code>ndevio</code> reads CZI, LIF, ND2,
-    OME-TIFF, OME-Zarr and the other formats <a href="https://github.com/bioio-devs/bioio">bioio</a>
-    supports, and hands napari the scale, units and channel names along with
-    the pixels.</li>
+<li><strong>Open almost any microscopy file.</strong> <code>ndevio</code> opens OME-TIFF, OME-Zarr
+    and common image formats out of the box, and offers to install the
+    <a href="https://github.com/bioio-devs/bioio">bioio</a> reader for the rest, such as
+    CZI, LIF and ND2. napari gets the scale, units and channel names along
+    with the pixels.</li>
 <li><strong>Annotate and tidy up images quickly.</strong> Crop, pick channels, split
     scenes and save image and label pairs with their metadata intact.</li>
 <li><strong>Build a processing workflow by clicking</strong>, then run it over a folder of
