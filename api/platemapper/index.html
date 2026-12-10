@@ -23,7 +23,7 @@
         
       
       
-      <link rel="icon" href="../../resources/images/nDev-icon.svg">
+      <link rel="icon" href="../../resources/images/ndev-kit-icon-light.svg">
       <meta name="generator" content="zensical-0.1.1">
     
     
@@ -54,8 +54,8 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
-        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,500,500i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
       
     
     
@@ -67,6 +67,10 @@
 
     
     
+  
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light dark">
+
   </head>
   
   
@@ -99,7 +103,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="ndev-kit" class="md-header__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="../../resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -370,22 +374,6 @@
   
 
       
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../BINA_poster/" class="md-tabs__link">
-        
-  
-  Poster
-
-      </a>
-    </li>
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -410,7 +398,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="ndev-kit" class="md-nav__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="../../resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     ndev-kit
@@ -529,7 +517,7 @@
   <span class="md-ellipsis">
     
   
-  Installation
+  Install
 
     
   </span>
@@ -556,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  Setup Guide to napari and napari-ndev for beginners
+  Beginner setup
 
     
   </span>
@@ -1818,32 +1806,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../BINA_poster/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Poster
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -2079,7 +2041,7 @@
 
 
 <a href="#platemapper.PlateMapper" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">PlateMapper</span><span class="p">(</span><span class="n">plate_size</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">treatments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">leading_zeroes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">PlateMapper</span><span class="p">(</span><span class="n">plate_size</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">treatments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">leading_zeroes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2255,7 +2217,7 @@ Defaults to None.</p>
 
 
 <a href="#platemapper.PlateMapper.create_empty_plate_map" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">create_empty_plate_map</span><span class="p">()</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">create_empty_plate_map</span><span class="p">()</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2287,7 +2249,7 @@ Defaults to None.</p>
 
 
 <a href="#platemapper.PlateMapper.assign_treatments" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">assign_treatments</span><span class="p">(</span><span class="n">treatments</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">assign_treatments</span><span class="p">(</span><span class="n">treatments</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2332,7 +2294,7 @@ Defaults to None.</p>
 
 
 <a href="#platemapper.PlateMapper.get_pivoted_plate_map" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_pivoted_plate_map</span><span class="p">(</span><span class="n">treatment</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">get_pivoted_plate_map</span><span class="p">(</span><span class="n">treatment</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2377,7 +2339,7 @@ Defaults to None.</p>
 
 
 <a href="#platemapper.PlateMapper.get_styled_plate_map" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_styled_plate_map</span><span class="p">(</span><span class="n">treatment</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s1">'colorblind'</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><span class="nf">get_styled_plate_map</span><span class="p">(</span><span class="n">treatment</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s1">'colorblind'</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2573,6 +2535,8 @@ Defaults to None.</p>
     
     
       <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../../javascripts/a11y.js"></script>
       
     
   </body>

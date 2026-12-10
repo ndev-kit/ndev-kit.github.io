@@ -23,7 +23,7 @@
         
       
       
-      <link rel="icon" href="../../resources/images/nDev-icon.svg">
+      <link rel="icon" href="../../resources/images/ndev-kit-icon-light.svg">
       <meta name="generator" content="zensical-0.1.1">
     
     
@@ -54,8 +54,8 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
-        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,500,500i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
       
     
     
@@ -67,6 +67,10 @@
 
     
     
+  
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light dark">
+
   </head>
   
   
@@ -99,7 +103,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="ndev-kit" class="md-header__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="../../resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -370,22 +374,6 @@
   
 
       
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../BINA_poster/" class="md-tabs__link">
-        
-  
-  Poster
-
-      </a>
-    </li>
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -410,7 +398,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="ndev-kit" class="md-nav__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="../../resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     ndev-kit
@@ -529,7 +517,7 @@
   <span class="md-ellipsis">
     
   
-  Installation
+  Install
 
     
   </span>
@@ -556,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  Setup Guide to napari and napari-ndev for beginners
+  Beginner setup
 
     
   </span>
@@ -1868,32 +1856,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../BINA_poster/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Poster
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -2184,21 +2146,21 @@
 <h3 id="try-out-the-virtual-i2k-2024-workshop-for-an-interactive-tutorial">Try out the <a href="https://ndev-kit.github.io/tutorial/00_setup/">Virtual I2K 2024 Workshop</a> for an interactive tutorial<a class="headerlink" href="#try-out-the-virtual-i2k-2024-workshop-for-an-interactive-tutorial" title="Permanent link">&para;</a></h3>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <p><strong>napari-ndev</strong> is a pure Python package, and can be installed with <a href="https://pypi.org/project/pip/">pip</a>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>napari-ndev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1">pip<span class="w"> </span>install<span class="w"> </span>napari-ndev
 </span></code></pre></div>
 <p>If napari is currently not installed in your environment, you will also need to include a QtPy backend:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>napari-ndev<span class="o">[</span>qtpy-backend<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1">pip<span class="w"> </span>install<span class="w"> </span>napari-ndev<span class="o">[</span>qtpy-backend<span class="o">]</span>
 </span></code></pre></div>
 <p>The easiest way to get started with <strong>napari-ndev</strong> is to install all the optional dependencies (see note below) with:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>napari-ndev<span class="o">[</span>all<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1">pip<span class="w"> </span>install<span class="w"> </span>napari-ndev<span class="o">[</span>all<span class="o">]</span>
 </span></code></pre></div>
 <hr />
 <h3 id="optional-libraries">Optional Libraries<a class="headerlink" href="#optional-libraries" title="Permanent link">&para;</a></h3>
 <p><strong>napari-ndev</strong> is most useful when interacting with some other napari plugins (e.g. napari-assistant) and can read additional filetypes. A few extra BSD3 compatible napari-plugins may be installed with <a href="https://pypi.org/project/pip/">pip</a>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pip<span class="w"> </span>install<span class="w"> </span>napari-ndev<span class="o">[</span>extras<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1">pip<span class="w"> </span>install<span class="w"> </span>napari-ndev<span class="o">[</span>extras<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>napari-ndev</strong> can optionally use GPL-3 licensed libraries to enhance its functionality, but are not required. If you choose to install and use these optional dependencies, you must comply with the GPL-3 license terms. The main functional improvement is from some <code>bioio</code> libraries to support extra image formats, including <code>czi</code> and <code>lif</code> files. These libraries can be installed with <a href="https://pypi.org/project/pip/">pip</a>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span>napari-ndev<span class="o">[</span>gpl-extras<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1">pip<span class="w"> </span>install<span class="w"> </span>napari-ndev<span class="o">[</span>gpl-extras<span class="o">]</span>
 </span></code></pre></div>
 <p>In addition, you may need to install specific <a href="https://github.com/bioio-devs/bioio"><code>bioio</code> readers</a> to support your specific image, such as <code>bioio-czi</code> and <code>bioio-lif</code> (included in <code>[gpl-extras]</code>) or <code>bioio-bioformats</code>.</p>
 <h3 id="development-libraries">Development Libraries<a class="headerlink" href="#development-libraries" title="Permanent link">&para;</a></h3>
@@ -2348,6 +2310,8 @@ the coverage at least stays the same before you submit a pull request.</p>
     
     
       <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../../javascripts/a11y.js"></script>
       
     
   </body>

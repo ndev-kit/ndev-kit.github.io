@@ -23,7 +23,7 @@
         
       
       
-      <link rel="icon" href="../../resources/images/nDev-icon.svg">
+      <link rel="icon" href="../../resources/images/ndev-kit-icon-light.svg">
       <meta name="generator" content="zensical-0.1.1">
     
     
@@ -54,8 +54,8 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
-        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,500,500i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
       
     
     
@@ -67,6 +67,10 @@
 
     
     
+  
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light dark">
+
   </head>
   
   
@@ -99,7 +103,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="ndev-kit" class="md-header__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="../../resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -370,22 +374,6 @@
   
 
       
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../BINA_poster/" class="md-tabs__link">
-        
-  
-  Poster
-
-      </a>
-    </li>
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -410,7 +398,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="ndev-kit" class="md-nav__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="../../resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     ndev-kit
@@ -529,7 +517,7 @@
   <span class="md-ellipsis">
     
   
-  Installation
+  Install
 
     
   </span>
@@ -556,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  Setup Guide to napari and napari-ndev for beginners
+  Beginner setup
 
     
   </span>
@@ -1809,32 +1797,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../BINA_poster/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Poster
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -2056,13 +2018,13 @@ The images come from the <a href="https://bbbc.broadinstitute.org/BBBC022/">Broa
 <p>Scale: 0.656um/pixel</p>
 <p>Channels:</p>
 <ol>
-<li>Hoescht 33342 (nuclei)</li>
+<li>Hoechst 33342 (nuclei)</li>
 <li>con A (endoplasmic reticulum)</li>
 <li>SYTO 14 (nucleic acids: nucleoli, cytoplasmic RNA)</li>
 <li>WGA + phalloidin (plasma membrane, golgi, and actin)</li>
 <li>MitoTracker Deep Red (mitochondria)</li>
 </ol>
-<p><img alt="cellpainting-image" src="../screenshots/cellpainting-image.png" /></p>
+<p><img alt="Cell Painting image: a dense field of cultured cells in five overlaid fluorescence channels, oval nuclei inside stained cytoplasm, with a gap of empty background. Scale bar 75." src="../screenshots/cellpainting-image.png" /></p>
 <h2 id="primaryneuron-images">PrimaryNeuron Images<a class="headerlink" href="#primaryneuron-images" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/ndev-kit/resources/raw/refs/heads/main/image_archives/primaryneurons.zip"><strong>Download Images for Easy Machine Learning Tutorial</strong></a></p>
 <p>These images come from my own work at the University of Minnesota in the Thomas Bastian lab. The primary neurons are derived from embryonic mouse brains, and grown for a few days in a dish. The goal is to study morphology and iron homeostasis as the neurons develop over time in conditions of iron deficiency. The images available in the tutorial are extracted from multi-scene CZI files (each original file has over 100 scenes) using the <code>Image Utilities</code> widget. Metadata from the CZI files was correct, so the widget automatically passes this downstream without any user input.</p>
@@ -2075,10 +2037,10 @@ The images come from the <a href="https://bbbc.broadinstitute.org/BBBC022/">Broa
 <li>DAPI (nuclei)</li>
 <li>Oblique (brightfield; not always present, which is ok)</li>
 </ol>
-<p><img alt="primary-neuron-image" src="../screenshots/primaryneuron-image.png" /></p>
+<p><img alt="Three cultured primary neurons on a dark background, cell bodies with branching neurites in several fluorescence channels; one neuron has a single long process. Scale bar 25." src="../screenshots/primaryneuron-image.png" /></p>
 <h2 id="neuralprogenitor-images">NeuralProgenitor Images<a class="headerlink" href="#neuralprogenitor-images" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/ndev-kit/resources/raw/refs/heads/main/image_archives/neuralprogenitors.zip"><strong>Download Images for Building a Pipeline Tutorial</strong></a></p>
-<p>These images come from the Zhe Chen lab at the University of Minnesota. These come from a microscope that <em>very poorly</em> saves the images: the images are forced to be saved as RGB (dspite having only one channel in each image) and improper scaling metadata. The images available in this tutorial have already been concatenated and the metadata applied using the <code>Image Utilities</code>.</p>
+<p>These images come from the Zhe Chen lab at the University of Minnesota. These come from a microscope that <em>very poorly</em> saves the images: the images are forced to be saved as RGB (despite having only one channel in each image) and improper scaling metadata. The images available in this tutorial have already been concatenated and the metadata applied using the <code>Image Utilities</code>.</p>
 <p>Pax6 - Green; Tbr2 - Magenta</p>
 <p>Scale: 0.7548um/pixel</p>
 <p>Channels:</p>
@@ -2087,7 +2049,7 @@ The images come from the <a href="https://bbbc.broadinstitute.org/BBBC022/">Broa
 <li>PAX6-2 (a duplicate of PAX6, due to the way the microscope saves images)</li>
 <li>TBR2 (a nuclear transcription factor identifying intermediate progenitor cells)</li>
 </ol>
-<p><img alt="neuralprogenitor" src="../screenshots/neuralprogenitor-image.png" /></p>
+<p><img alt="Section of developing brain tissue in two channels (green and magenta), with a dense band of labelled cells lining the ventricle on the left that thins out towards the right. Scale bar 200." src="../screenshots/neuralprogenitor-image.png" /></p>
 
 
 
@@ -2221,6 +2183,8 @@ The images come from the <a href="https://bbbc.broadinstitute.org/BBBC022/">Broa
     
     
       <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../../javascripts/a11y.js"></script>
       
     
   </body>

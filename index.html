@@ -21,7 +21,7 @@
         
       
       
-      <link rel="icon" href="./resources/images/nDev-icon.svg">
+      <link rel="icon" href="./resources/images/ndev-kit-icon-light.svg">
       <meta name="generator" content="zensical-0.1.1">
     
     
@@ -52,8 +52,8 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
-        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,500,500i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
       
     
     
@@ -65,6 +65,10 @@
 
     
     
+  
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light dark">
+
   </head>
   
   
@@ -97,7 +101,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="" title="ndev-kit" class="md-header__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="./resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="./resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -368,22 +372,6 @@
   
 
       
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="./BINA_poster/" class="md-tabs__link">
-        
-  
-  Poster
-
-      </a>
-    </li>
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -410,7 +398,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="" title="ndev-kit" class="md-nav__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="./resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="./resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     ndev-kit
@@ -620,7 +608,7 @@
   <span class="md-ellipsis">
     
   
-  Installation
+  Install
 
     
   </span>
@@ -647,7 +635,7 @@
   <span class="md-ellipsis">
     
   
-  Setup Guide to napari and napari-ndev for beginners
+  Beginner setup
 
     
   </span>
@@ -1785,32 +1773,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="./BINA_poster/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Poster
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1927,9 +1889,8 @@
   
 
 
-<h1 id="ndev-kit">ndev-kit<a class="headerlink" href="#ndev-kit" title="Permanent link">&para;</a></h1>
 <div class="ndev-hero">
-<p><img alt="ndev-kit" src="resources/images/nDev-logo-large.png" /></p>
+<h1 id="_1"><img alt="ndev-kit" src="resources/images/ndev-kit-logo-light.svg#only-light" /> <img alt="ndev-kit" src="resources/images/ndev-kit-logo-dark.svg#only-dark" /><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p><strong>No-code bioimage analysis in napari, from the first image to the final table.</strong></p>
 <p>The ndev-kit is a set of <a href="https://napari.org">napari</a> plugins and Python
 libraries that close the gap between looking at one image in the viewer and
@@ -1940,10 +1901,11 @@ processing a whole experiment in batch.</p>
 </div>
 <h2 id="what-you-can-do-with-it">What you can do with it<a class="headerlink" href="#what-you-can-do-with-it" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Open almost any microscopy file.</strong> <code>ndevio</code> reads CZI, LIF, ND2,
-    OME-TIFF, OME-Zarr and the other formats <a href="https://github.com/bioio-devs/bioio">bioio</a>
-    supports, and hands napari the scale, units and channel names along with
-    the pixels.</li>
+<li><strong>Open almost any microscopy file.</strong> <code>ndevio</code> opens OME-TIFF, OME-Zarr
+    and common image formats out of the box, and offers to install the
+    <a href="https://github.com/bioio-devs/bioio">bioio</a> reader for the rest, such as
+    CZI, LIF and ND2. napari gets the scale, units and channel names along
+    with the pixels.</li>
 <li><strong>Annotate and tidy up images quickly.</strong> Crop, pick channels, split
     scenes and save image and label pairs with their metadata intact.</li>
 <li><strong>Build a processing workflow by clicking</strong>, then run it over a folder of
@@ -1954,15 +1916,14 @@ processing a whole experiment in batch.</p>
     treatments from a plate map or the file name, and get one tidy table.</li>
 </ol>
 <p>Every step that runs from a widget also runs from Python: the widgets are thin
-layers over libraries that have no napari and no Qt in them.</p>
+layers over libraries you can call from a script, with no viewer open.</p>
 <h2 id="the-packages">The packages<a class="headerlink" href="#the-packages" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
 <ul>
 <li>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span> <strong><a href="packages/napari-ndev/">napari-ndev</a></strong></p>
 <hr />
-<p>The whole kit in one install, with the <em>nDev App</em> that gathers the
-widgets in one place.</p>
+<p>The application: the <em>nDev App</em> gathers the widgets in one place.</p>
 </li>
 <li>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-image" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="10" cy="12" r="2"/><path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22"/></svg></span> <strong><a href="packages/ndevio/">ndevio</a></strong></p>
@@ -1994,7 +1955,6 @@ progress and cancelling.</p>
   real images, with the data to download.</li>
 <li>The <a href="examples/utilities/image_utilities/">examples</a> show each widget and
   its Python equivalent.</li>
-<li>The <a href="BINA_poster/">poster from BINA 2024</a> is the overview on one page.</li>
 </ul>
 <h2 id="acknowledgements">Acknowledgements<a class="headerlink" href="#acknowledgements" title="Permanent link">&para;</a></h2>
 <p>The ndev-kit stands on the work of the napari and scientific Python
@@ -2049,13 +2009,13 @@ communities, and especially on the libraries and plugins of
         
         
           
-          <a href="./installation/" class="md-footer__link md-footer__link--next" aria-label="Next: Installation">
+          <a href="./installation/" class="md-footer__link md-footer__link--next" aria-label="Next: Install">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Installation
+                Install
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2126,6 +2086,8 @@ communities, and especially on the libraries and plugins of
     
     
       <script src="./assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="./javascripts/a11y.js"></script>
       
     
   </body>

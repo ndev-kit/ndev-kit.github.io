@@ -23,7 +23,7 @@
         
       
       
-      <link rel="icon" href="../../resources/images/nDev-icon.svg">
+      <link rel="icon" href="../../resources/images/ndev-kit-icon-light.svg">
       <meta name="generator" content="zensical-0.1.1">
     
     
@@ -54,8 +54,8 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
-        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,500,500i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
       
     
     
@@ -67,6 +67,10 @@
 
     
     
+  
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light dark">
+
   </head>
   
   
@@ -99,7 +103,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="ndev-kit" class="md-header__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="../../resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -370,22 +374,6 @@
   
 
       
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../BINA_poster/" class="md-tabs__link">
-        
-  
-  Poster
-
-      </a>
-    </li>
-  
-
-      
     </ul>
   </div>
 </nav>
@@ -410,7 +398,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="ndev-kit" class="md-nav__button md-logo" aria-label="ndev-kit" data-md-component="logo">
       
-  <img src="../../resources/images/nDev-icon.svg" alt="ndev-kit">
+  <img src="../../resources/images/ndev-kit-icon-light.svg" alt="ndev-kit">
 
     </a>
     ndev-kit
@@ -529,7 +517,7 @@
   <span class="md-ellipsis">
     
   
-  Installation
+  Install
 
     
   </span>
@@ -556,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-  Setup Guide to napari and napari-ndev for beginners
+  Beginner setup
 
     
   </span>
@@ -1882,32 +1870,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../BINA_poster/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Poster
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -2196,7 +2158,8 @@
 <p>This Example Pipeline does not cover how <code>napari-ndev</code> is used for high-throughput annotations, the machine learning tools (<code>APOC Widget</code>), and designing your own workflows. This information will instead be covered in the interactive tutorials that follow.</p>
 <h2 id="image-utilities">Image Utilities<a class="headerlink" href="#image-utilities" title="Permanent link">&para;</a></h2>
 <p>We are going to start with the <code>Image Utilities</code> widget in order to concatenate the <a href="../00_setup/#cellpainting-images">CellPainting images</a>. This will show a common use of the Image Utilities plugin, wherein various file formats can be managed and saved in to a common OME-TIFF format, including channel names and physical pixel scaling.</p>
-<p><img alt="Batch Concatenation" src="../screenshots/batch-concatenate.gif" /></p>
+<video controls muted playsinline preload="none" width="100%" poster="../screenshots/batch-concatenate-poster.png" aria-label="Screen recording: concatenating the five channel files of each CellPainting image with the Image Utilities widget, in batch."><source src="../screenshots/batch-concatenate.mp4" type="video/mp4"></video>
+
 <ol>
 <li><code>Choose Directory</code> selects where images will be saved.</li>
 <li><code>Select files</code> individual or multiple files can be selected. Select the first 5 images (representing the 5 channels of 1 image).</li>
@@ -2212,13 +2175,13 @@
 </li>
 </ol>
 <h3 id="investigate-the-images">Investigate the images<a class="headerlink" href="#investigate-the-images" title="Permanent link">&para;</a></h3>
-<p><img alt="Image Utilities" src="../screenshots/image-concatenation.png" /></p>
+<p><img alt="napari with the Image Utilities widget: a concatenated Cell Painting image is open as five channel layers, the widget lists the channel names H33342, conA, SYTO14, WGA_Phall and MitoTDR with the scale, and reports that the files in the directory were batch concatenated." src="../screenshots/image-concatenation.png" /></p>
 <p>If you want to investigate the raw images press <code>Open File(s)</code> this will open the original images with their known scale <code>(1,1,1)</code>. Each image will open as grayscale, and will not be layered.</p>
 <p>Now, investigate your concatenated images. Go to <code>Select Files</code> and find the folder <code>ConcatenatedImages</code> inside the <code>Choose Directory</code> previously chosen. Select the first image and <code>Open File(s)</code>. This time, the images will be open to the scale we set <code>(0,0.656,0.656)</code> and with a default layering and pseudo-coloring. This is how all images get passed down throughout the plugin.</p>
 <h2 id="example-workflow">Example workflow<a class="headerlink" href="#example-workflow" title="Permanent link">&para;</a></h2>
-<p>Once images are in a format that is helpful for analysis, we can proceed with other widgets. This does mean that some images do not need to be processed with the <code>Image Utilities</code> Widget; for example, some microscopes properly incorporate scale and channel names into the image metadata. For this tutorial, we are going to use the <code>Workflow Widget</code> to pre-process, segment, and label features of the image with a pre-made custom workflow file (see <code>cellpainting\scripting_workflow.ipynb</code> to see how). The intent of the <code>Workflow Widget</code> is to <em>easily</em> reproduce This custom workflow was designed initially with the <code>napari-assistant</code> which will be explored further in the following tutorial sections.</p>
+<p>Once images are in a format that is helpful for analysis, we can proceed with other widgets. This does mean that some images do not need to be processed with the <code>Image Utilities</code> Widget; for example, some microscopes properly incorporate scale and channel names into the image metadata. For this tutorial, we are going to use the <code>Workflow Widget</code> to pre-process, segment, and label features of the image with a pre-made custom workflow file (<code>scripted_cellpainting_workflow.yaml</code>, in the downloaded <code>cellpainting</code> folder; <a href="../../examples/workflow/workflow_scripting/">Workflows from a script</a> shows how to write one). The intent of the <code>Workflow Widget</code> is to <em>easily</em> reproduce a workflow over many images. This custom workflow was designed initially with the <code>napari-assistant</code> which will be explored further in the following tutorial sections.</p>
 <p>The goal for this workflow is to segment the nucleus, cell area (based on a voronoi tessellation of the nuclei), cytoplasm (cell area - nucleus), and the nucleoli. We will later measure the properties of these objects using the <code>Measure Widget</code>.</p>
-<p><img alt="Workflow Example" src="../screenshots/workflow-goals.png" /></p>
+<p><img alt="Four label images made by the workflow from one Cell Painting image: whole cells, cytoplasm with the nuclei cut out, nuclei, and nucleoli, each object in its own colour." src="../screenshots/workflow-goals.png" /></p>
 <h2 id="using-the-workflow-widget-for-batch-processing">Using the Workflow Widget for Batch Processing<a class="headerlink" href="#using-the-workflow-widget-for-batch-processing" title="Permanent link">&para;</a></h2>
 <ol>
 <li><code>Image Directory</code> choose the <code>ConcatenatedImages</code> found in the previous parent folder.\</li>
@@ -2226,13 +2189,13 @@
 <li><code>Workflow File</code> navigate to <code>scripted_cellpainting_workflow.yaml</code></li>
 </ol>
 <p>Now, you will now see the UI automatically update to show the <code>roots</code> (input images of the Workflow file). Furthermore, these <code>roots</code> will be populated by the channel names of the images in the chosen directory. In this workflow there are three root images required: (1) <code>Root 0: cyto_membrane</code> is <code>WGA_Phall</code>, (2) <code>Root 1: nuclei</code> is <code>H33342</code>, and (3) <code>Root 2: nucleoli</code> is <code>SYTO14</code>.</p>
-<p><img alt="Workflow-roots" src="../screenshots/workflow-roots.png" /></p>
+<p><img alt="The Workflow widget after a batch run on 10 images, Roots tab: root 0 cyto-membrane is set to the WGA_Phall channel, root 1 nuclei to H33342, and root 2 nucleoli to SYTO14." src="../screenshots/workflow-roots.png" /></p>
 <p>Next, switch to the <code>Tasks</code> tab. In this tab, the <code>leaves</code> or workflow tasks that sit at the terminals of task tree are automatically selected. However, we are also interested in visualizing the nuclei. So, hold control or command on your keyboard and also click <code>nuclei-labels</code> to add this task to the batch workflow. If all workflow tasks you are interested in are represented as <code>leaves</code> than you can even skip this tab!</p>
-<p><img alt="Workflow-tasks" src="../screenshots/workflow-tasks.png" /></p>
+<p><img alt="The Workflow widget, Tasks tab: of the workflow's twelve tasks, cell-labels, cyto-labels, nuclei-labels and nucleoli-labels are selected to be saved." src="../screenshots/workflow-tasks.png" /></p>
 <p>Finally, press <code>Batch Workflow</code>. The <code>Image Directory</code> will be iterated through with the workflow. The Progress Bar will show updates and a log file will be saved to show the input parameters and progress of the batch processing, including any possible errors.</p>
 <h3 id="workflow-notes">Workflow notes<a class="headerlink" href="#workflow-notes" title="Permanent link">&para;</a></h3>
 <p>Just as we selected an additional task for the workflow, <em>any number</em> of tasks can be acquired from the workflow <em>and</em> if <code>Keep Original Images</code> is checked, these will also be saved in the resulting batch processed images. As such, the workflow widget can also be used to easily visualize intermediate steps of the Workflow to investigate how something was achieved and share that information. Below, napari is showing <em>every</em> original channel and <em>every</em> task in this workflow as a grid in napari; all of this is saved into one single file.</p>
-<p><img alt="Workflow-all" src="../screenshots/workflow-all.png" /></p>
+<p><img alt="napari in grid mode showing the original channels and the output of every task in the workflow, for one image." src="../screenshots/workflow-all.png" /></p>
 <p><strong>Coming Soon:</strong> the ability to use layers in the workflow as roots to do single image Workflows and adding them into napari immediately!</p>
 <h2 id="measure-widget">Measure Widget<a class="headerlink" href="#measure-widget" title="Permanent link">&para;</a></h2>
 <p>The <code>Measure Widget</code> provides the ability to measure images in batch, group important information, and even utilize metadata to map sample treatments and conditions. This widget is the newest addition the <code>napari-ndev</code>, in part because it has taken me a long time to conceptualize how to make image measurements accessible in batch, so I am particularly looking for usage feedback. For detailed usage instructions see the <a href="../../examples/measure/measure_widget.ipynb"><code>Measure Widget</code> Example</a>.</p>
@@ -2241,7 +2204,7 @@
 <p>Furthermore, many many properties of images can be labeled, from area (which is scaled properly throughout this plugin to real units), to perimeter, to solidity, to sphericity. Thus, measuring label properties in Python <em>generally</em> requires knowledge of python to make sense of this long multi-variate data. Especially when it comes to grouping data by treatments or doing counts or other aggregating functions on any measurement of the labels.</p>
 <p>The <code>Measure Widget</code> seeks to address the most common usability cases for high-throughput analyses by providing <strong>human readable</strong> outputs. Furthermore, treatment metadata mapping can easily be shared from a more advanced researcher to a novice, for reproducibility of more involved analyses.</p>
 <h3 id="initial-batch-measurement-with-the-widget">Initial Batch Measurement with the Widget<a class="headerlink" href="#initial-batch-measurement-with-the-widget" title="Permanent link">&para;</a></h3>
-<p><img alt="Measure-batch" src="../screenshots/measure-batch-settings.png" /></p>
+<p><img alt="The Measure widget, Region Props tab: label, image and output directories set, cell, cyto, nuclei and nucleoli labels selected with intensity images, and the properties label, area, intensity mean and solidity ticked. Measuring 10 images is done." src="../screenshots/measure-batch-settings.png" /></p>
 <ol>
 <li><code>Label Directory</code>: Select the directory containing the Labels you desire to measure -- in this case choose the directory from the <code>Workflow Widget</code>. This image file can contain any number of labels (or non-labels, but those should not be measured). Channels will populate both <code>Label Image</code> select and <code>Intensity Images</code>.</li>
 <li><code>Image Directory</code>: An <em><strong>Optional</strong></em> directory -- choose the <code>ConcatenatedImages</code> directory to populate the original channel images to the <code>Intensity Images</code> select box.</li>
@@ -2252,28 +2215,28 @@
 <li>At this point, you could hit the Measure button and it will measure all label channels in each image in batch. However, for this example we also want to add some identification and treatment data to the output. This example data comes from wells with no treatment, so we will generate some ourselves to explain the concept, but this should be straightforward enough to apply to your own data. To use the <code>ID Regex</code> and <code>Tx Map</code> tags we use dictionaries of key: value pairs where the key becomes the column name, and the value contains the regular expression to search for.</li>
 <li><code>ID Regex</code> tab. This dictionary extracts information from the filename with regular expression patterns. These data all come from <code>plate1</code> but if we had multiple plates we could extract the plate number with the following regex <code>r'(plate\d{1,2})-'</code> whatever is inside the <code>()</code> is considered the 'group' that gets returned. In this case we can provide the dictionary to return the identifying number of the plate and the well position. We specifically need the well position in order to map it to the treatment map. Copy and paste this into <code>ID Regex</code></li>
 </ol>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s1">'plate'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'plate(\d{1,3})_'</span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s1">'well'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'_(\w+?)_site'</span><span class="p">,</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s1">'site'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'_site(\d{1,3})_'</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><span class="p">{</span>
+</span><span id="__span-0-2">    <span class="s1">'plate'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'plate(\d{1,3})_'</span><span class="p">,</span>
+</span><span id="__span-0-3">    <span class="s1">'well'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'_(\w+?)_site'</span><span class="p">,</span>
+</span><span id="__span-0-4">    <span class="s1">'site'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'_site(\d{1,3})_'</span><span class="p">,</span>
+</span><span id="__span-0-5"><span class="p">}</span>
 </span></code></pre></div>
-<p><img alt="Batch-ID-regex" src="../screenshots/measure-batch-id-regex.png" /></p>
+<p><img alt="The Measure widget, ID Regex tab: for the example ID plate1_A14_site1_Ch1, a dictionary of regular expressions pulls out the plate, well and site." src="../screenshots/measure-batch-id-regex.png" /></p>
 <ol>
 <li><code>Tx Map</code> tab. This dictionary maps well positions to an overall platemap. This time, the key remains the column identification, but then another dictionary is used to map the treatments inside, see below for example. The platemap is expected to be of standard configuration, but can include wells that are not imaged. First press 'Update Treatment ID Choices' to use the previous regex for Well ID. Select <code>well</code> for <code>Treatment ID</code> and <code>384</code> for <code>Number of Wells</code>. We are going to pretend the platemap has the following treatments:</li>
 </ol>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s1">'media'</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="s1">'HBSS'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A1:C24'</span><span class="p">],</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="s1">'DMEM'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'D1:F24'</span><span class="p">],</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="p">},</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="s1">'treatment'</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="s1">'control'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A12:P14'</span><span class="p">],</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="s1">'drug'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A15:P18'</span><span class="p">],</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="p">}</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">}</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><span class="p">{</span>
+</span><span id="__span-1-2">    <span class="s1">'media'</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-1-3">        <span class="s1">'HBSS'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A1:C24'</span><span class="p">],</span>
+</span><span id="__span-1-4">        <span class="s1">'DMEM'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'D1:F24'</span><span class="p">],</span>
+</span><span id="__span-1-5">    <span class="p">},</span>
+</span><span id="__span-1-6">    <span class="s1">'treatment'</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-1-7">        <span class="s1">'control'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A12:P14'</span><span class="p">],</span>
+</span><span id="__span-1-8">        <span class="s1">'drug'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'A15:P18'</span><span class="p">],</span>
+</span><span id="__span-1-9">    <span class="p">}</span>
+</span><span id="__span-1-10"><span class="p">}</span>
 </span></code></pre></div>
-<p><img alt="Batch-tx-map" src="../screenshots/measure-batch-tx-map.png" /></p>
+<p><img alt="The Measure widget's ID Regex tab (this screenshot repeats the one above rather than showing the Tx Map tab)." src="../screenshots/measure-batch-tx-map.png" /></p>
 <ol>
 <li>Press the <code>Measure</code> button! We have all the options set to richly annotate our data with identifying info and treatments... in batch!</li>
 </ol>
@@ -2357,7 +2320,7 @@
 <p>For this pipeline, we are going to group by: id, label_name (which label channel it is), site, well, plate, media, and treatment. This will summarize the data by <code>id</code> at the finest (each file), but preserve all that metadata. Then, we keep <code>Count Column</code> set to <code>label</code> so that it counts the number of each object in the image. Finally, we are going to aggregate other measured features. Select <code>Aggregation Columns</code>: <code>intensity_mean-conA</code> (to measure the intensity of ER) and <code>intensity_mean_MitoTDR</code> (mitochondria), and <code>area</code> (to compare the size of each object). Then observe how the there are multiple <code>Aggregation Functions</code> that by default is set to <code>mean</code>.</p>
 <p>Next, <code>check</code> <code>Pivot Wider</code>. This will place each individual label channel in the columns, rather than replicating in rows. This is generally more human-readable and familiar for non-coding statistical work.</p>
 <p>Finally, press <code>Group Measurements</code> button! You now have the output dataset.</p>
-<p><img alt="batch-group" src="../screenshots/measure-group-settings.png" /></p>
+<p><img alt="The Grouping tab: a measured CSV selected, grouping by id, site, well and plate, counting labels, and aggregating area and intensity columns by mean, with Pivot Wider ticked." src="../screenshots/measure-group-settings.png" /></p>
 <h3 id="make-observations">Make observations<a class="headerlink" href="#make-observations" title="Permanent link">&para;</a></h3>
 <p>One of the best parts of summarizing your data is quickly checking for quality control. Investigate <code>measure_props...grouped.csv</code></p>
 <ol>
@@ -2745,6 +2708,8 @@
     
     
       <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="../../javascripts/a11y.js"></script>
       
     
   </body>

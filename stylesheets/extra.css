@@ -1,17 +1,97 @@
-/* ndev-kit colours: the teal and green of the logo. */
+/* ndev-kit colours.
+ *
+ * Page colours (ground, ink, muted, rule, raised) come from napari's Quarto
+ * theme (github.com/TimMonko/napari-quarto-theme, _brand.yml), so this site
+ * sits with the other napari sites. The hues come from the ndev-kit logo:
+ * navy #26283d for the header, magenta #fe29f9 and cyan #46fefe for links,
+ * darkened or softened until they read at WCAG AA (4.5:1) on the page.
+ */
 :root,
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #1d7a74;
-  --md-primary-fg-color--light: #2a9d94;
-  --md-primary-fg-color--dark: #145a55;
-  --md-accent-fg-color: #5a9a2f;
+  --md-primary-fg-color: #26283d; /* logo navy */
+  --md-primary-fg-color--light: #464157;
+  --md-primary-fg-color--dark: #1b1c2b;
+  --md-primary-bg-color: #f7f7f7;
+
+  --md-default-bg-color: #f7f7f7; /* ground */
+  --md-default-fg-color: #1e1e21; /* ink */
+  --md-default-fg-color--light: #5c5c5c; /* muted */
+  --md-default-fg-color--lighter: #8d8c8a;
+  --md-default-fg-color--lightest: #dddad8; /* rule */
+  --md-code-bg-color: #ebe7e6; /* raised */
+
+  --md-typeset-a-color: #665a99; /* muted violet, the dark links darkened: 5.6:1 (4.9:1 on code) */
+  --md-accent-fg-color: #8a4f86; /* muted plum, the dark hover darkened: 5.5:1 */
+  --md-accent-fg-color--transparent: #8a4f861a;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #145a55;
-  --md-primary-fg-color--light: #1d7a74;
-  --md-primary-fg-color--dark: #0e403c;
-  --md-accent-fg-color: #9bd66b;
+  --md-primary-fg-color: #26283d;
+  --md-primary-fg-color--light: #464157;
+  --md-primary-fg-color--dark: #1b1c2b;
+  --md-primary-bg-color: #f0f1f2;
+
+  --md-default-bg-color: #1b1c21;
+  --md-default-fg-color: #f0f1f2;
+  --md-default-fg-color--light: #9ca4af;
+  --md-default-fg-color--lighter: #6b7380;
+  --md-default-fg-color--lightest: #424a54;
+  --md-code-bg-color: #2e333e;
+
+  --md-typeset-a-color: #b4a7e3; /* muted lavender: 7.8:1 (underlined, so it need not differ from text) */
+  --md-accent-fg-color: #d9a0d6; /* muted logo magenta: 8.1:1 */
+  --md-accent-fg-color--transparent: #d9a0d61a;
+}
+
+/* Highlighted text (==mark==) in the logo's yellow */
+:root {
+  --md-typeset-mark-color: #fed96366;
+}
+
+/* Code colours. The theme's hues, with only their lightness moved until each
+ * reads at 4.5:1 or better on the code background above (WCAG 1.4.3). */
+:root,
+[data-md-color-scheme="default"] {
+  --md-code-fg-color: #1e1e21; /* 13.5:1 */
+  --md-code-hl-constant-color: #634dd6; /* 4.8:1 */
+  --md-code-hl-function-color: #973fa6; /* 4.8:1 */
+  --md-code-hl-keyword-color: #3663b8; /* 4.7:1 */
+  --md-code-hl-number-color: #c22626; /* 4.8:1 */
+  --md-code-hl-special-color: #c6124f; /* 4.8:1 */
+  --md-code-hl-string-color: #1a7347; /* 4.8:1 */
+}
+
+[data-md-color-scheme="slate"] {
+  --md-code-fg-color: #f0f1f2; /* 11.2:1 */
+  --md-code-hl-constant-color: #a194e6; /* 4.8:1 */
+  --md-code-hl-function-color: #ce81dd; /* 4.7:1 */
+  --md-code-hl-keyword-color: #7a9fe4; /* 4.8:1 */
+  --md-code-hl-number-color: #ea8176; /* 4.8:1 */
+  --md-code-hl-special-color: #f2759f; /* 4.7:1 */
+  --md-code-hl-string-color: #30b371; /* 4.7:1 */
+}
+
+/* The API's "property" and "dataclass" labels use the theme's faintest grey
+ * (3.5:1); use the muted grey instead (6.2:1 light, 6.8:1 dark). */
+.md-typeset small.doc-label {
+  opacity: 1; /* (the theme fades labels to 75%, which drops them below 4.5:1) */
+}
+
+.doc-label code {
+  color: var(--md-default-fg-color--light);
+}
+
+/* Code block buttons (copy, ...) are 22.5px; WCAG 2.2 (2.5.8) asks for 24px
+ * when there is not enough space around them. */
+.md-code__button {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+/* Secondary buttons: in dark mode the theme puts muted grey on the rule colour
+ * (3.6:1); use the page's ink (7.9:1). */
+[data-md-color-scheme="slate"] .md-button:not(.md-button--primary) {
+  color: var(--md-default-fg-color);
 }
 
 /* Home page */
@@ -24,6 +104,15 @@
   max-width: min(22rem, 80%);
 }
 
+/* The logo is the page's h1 (its alt text is the heading) */
+.ndev-hero h1 {
+  margin: 0;
+}
+
+.ndev-hero h1 .headerlink {
+  display: none;
+}
+
 .ndev-hero p {
   font-size: 1.05rem;
   max-width: 40rem;
@@ -34,4 +123,53 @@
 .ndev-package-meta {
   color: var(--md-default-fg-color--light);
   font-size: 0.8rem;
+}
+
+/* Content tabs (=== "uv" / === "pixi") show keyboard focus only as a change
+ * of text weight; give the focused label a ring like the other controls
+ * (WCAG 2.4.7). The theme pairs inputs and labels by position. */
+.md-typeset .tabbed-set > input:nth-child(1):focus-visible ~ .tabbed-labels > :nth-child(1),
+.md-typeset .tabbed-set > input:nth-child(2):focus-visible ~ .tabbed-labels > :nth-child(2),
+.md-typeset .tabbed-set > input:nth-child(3):focus-visible ~ .tabbed-labels > :nth-child(3),
+.md-typeset .tabbed-set > input:nth-child(4):focus-visible ~ .tabbed-labels > :nth-child(4),
+.md-typeset .tabbed-set > input:nth-child(5):focus-visible ~ .tabbed-labels > :nth-child(5),
+.md-typeset .tabbed-set > input:nth-child(6):focus-visible ~ .tabbed-labels > :nth-child(6),
+.md-typeset .tabbed-set > input:nth-child(7):focus-visible ~ .tabbed-labels > :nth-child(7),
+.md-typeset .tabbed-set > input:nth-child(8):focus-visible ~ .tabbed-labels > :nth-child(8) {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px; /* (inside: the tab strip clips anything outside) */
+  border-radius: 0.1rem;
+}
+
+/* The heading permalink (¶) is the faintest grey (3.1:1); use the muted grey. */
+.md-typeset .headerlink {
+  color: var(--md-default-fg-color--light);
+}
+
+/* Tables from notebook outputs (pandas) are raw HTML, so the theme does not
+ * wrap them to scroll: scroll them in place instead of widening the page
+ * (WCAG 1.4.10). a11y.js makes them reachable with the keyboard. */
+.md-typeset table.dataframe {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* The primary button (Install) is the darkest thing on the light page; in
+ * dark mode make it the lightest: the logo's lavender with navy text
+ * (11.5:1). On hover the theme fills buttons with the accent colour, so give
+ * that the page colour for text (8.1:1 on the pink). */
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  background-color: #d6d2e0;
+  border-color: #d6d2e0;
+  color: #26283d;
+}
+[data-md-color-scheme="slate"] {
+  --md-accent-bg-color: #1b1c21;
+}
+
+/* The header logo: the theme takes one file, so swap in the dark version
+ * (lavender frame) on the dark scheme. */
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../resources/images/ndev-kit-icon-dark.svg");
 }
