@@ -24,10 +24,11 @@ processing a whole experiment in batch.
 
 ## What you can do with it
 
-1.  **Open almost any microscopy file.** `ndevio` reads CZI, LIF, ND2,
-    OME-TIFF, OME-Zarr and the other formats [bioio](https://github.com/bioio-devs/bioio)
-    supports, and hands napari the scale, units and channel names along with
-    the pixels.
+1.  **Open almost any microscopy file.** `ndevio` opens OME-TIFF, OME-Zarr
+    and common image formats out of the box, and offers to install the
+    [bioio](https://github.com/bioio-devs/bioio) reader for the rest, such as
+    CZI, LIF and ND2. napari gets the scale, units and channel names along
+    with the pixels.
 2.  **Annotate and tidy up images quickly.** Crop, pick channels, split
     scenes and save image and label pairs with their metadata intact.
 3.  **Build a processing workflow by clicking**, then run it over a folder of
@@ -38,7 +39,7 @@ processing a whole experiment in batch.
     treatments from a plate map or the file name, and get one tidy table.
 
 Every step that runs from a widget also runs from Python: the widgets are thin
-layers over libraries that have no napari and no Qt in them.
+layers over libraries you can call from a script, with no viewer open.
 
 ## The packages
 
@@ -48,8 +49,7 @@ layers over libraries that have no napari and no Qt in them.
 
     ---
 
-    The whole kit in one install, with the *nDev App* that gathers the
-    widgets in one place.
+    The application: the *nDev App* gathers the widgets in one place.
 
 -   :lucide-file-image: **[ndevio](packages/ndevio.md)**
 
@@ -85,7 +85,6 @@ layers over libraries that have no napari and no Qt in them.
   real images, with the data to download.
 - The [examples](examples/utilities/image_utilities.md) show each widget and
   its Python equivalent.
-- The [poster from BINA 2024](BINA_poster.md) is the overview on one page.
 
 ## Acknowledgements
 

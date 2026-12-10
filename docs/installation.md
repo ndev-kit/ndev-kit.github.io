@@ -1,157 +1,135 @@
-# Installation
+# Install
 
-If you are unfamiliar with python or the command line, instead use the bundled app installer as demonstrated in [Beginner Setup](beginner_setup.md).
+napari-ndev is a [napari](https://napari.org) plugin, so you need napari
+first. There are two ways to get both:
 
-## Install with uv (Recommended)
+<div class="grid cards" markdown>
 
-[uv](https://docs.astral.sh/uv/) is the newest and fastest way to manage Python libraries. It's easy to install and simplifies environment management. [Install uv here](https://docs.astral.sh/uv/getting-started/installation/).
+-   :lucide-mouse-pointer-click: **[The napari app](#the-napari-app)**
 
-Recommended: Install napari-ndev as a uv tool, with optional dependencies including sample data, themes, and additional plugins:
+    ---
 
-```bash
-uv tool install napari-ndev[all]
+    No command line. Install napari like any other program, then add
+    napari-ndev from napari's plugin menu.
+
+    **Start here if you are new to Python.**
+
+-   :lucide-terminal: **[With Python](#with-python)**
+
+    ---
+
+    One command with [uv](https://docs.astral.sh/uv/) or
+    [pixi](https://pixi.sh). Easy to update, to pin for a paper, and to
+    script.
+
+</div>
+
+!!! warning "Use Python 3.12 for now"
+
+    The current release of napari-ndev (0.11) needs Python 3.12. On newer
+    Pythons the installers quietly pick an old version (0.8) instead. The
+    commands below ask for 3.12. The napari app ships Python 3.13, so its
+    plugin menu gets 0.8 too. napari-ndev 1.0 will lift this.
+
+## The napari app
+
+1.  **Install napari.** Download the installer for your system from the
+    [napari install page](https://napari.org/stable/getting_started/installation.html#install-as-an-application)
+    and run it. It installs napari like any other program, with its own Python
+    inside.
+2.  **Open napari** from your Start menu, Launchpad or applications menu.
+3.  **Add napari-ndev.** Go to `Plugins` → `Install/Uninstall Plugins...`,
+    search for `napari-ndev`, and click `Install`. This can take a few
+    minutes. Restart napari when it is done.
+4.  **Open the nDev App** from `Plugins` → `nDev` → `nDev App`.
+
+The [beginner setup](beginner_setup.md) walks through each step with
+screenshots.
+
+## With Python
+
+=== "uv"
+
+    [Install uv](https://docs.astral.sh/uv/getting-started/installation/),
+    then install napari-ndev as a tool, with napari's own command alongside:
+
+    ```sh
+    uv tool install --python 3.12 "napari-ndev[all]" --with-executables-from napari
+    ```
+
+    Open napari with the nDev App:
+
+    ```sh
+    napari-ndev
+    ```
+
+    To update later:
+
+    ```sh
+    uv tool upgrade napari-ndev
+    ```
+
+=== "pixi"
+
+    [Install pixi](https://pixi.sh/latest/installation/), then make a folder
+    for napari-ndev and install it there:
+
+    ```sh
+    pixi init napari-ndev
+    cd napari-ndev
+    pixi add python=3.12
+    pixi add --pypi "napari-ndev[all]"
+    ```
+
+    Open napari with the nDev App, from that folder:
+
+    ```sh
+    pixi run napari-ndev
+    ```
+
+    To update later: `pixi update`. The `pixi.lock` in the folder records
+    every version, so you can rebuild the same environment on another
+    computer.
+
+napari-ndev comes from PyPI with either tool: the conda-forge package is out
+of date.
+
+### What `[all]` adds
+
+| Extra | Adds |
+| --- | --- |
+| `[qtpy-backend]` | the Qt library napari draws its window with |
+| `[extras]` | more napari plugins that work with napari-ndev |
+| `[all]` | all of the above, and the readers for CZI and LIF files |
+
+Without a Qt backend napari cannot open a window, so use `[all]` or
+`[qtpy-backend]` unless you already have Qt.
+
+### More image formats
+
+TIFF, OME-TIFF, OME-Zarr, ND2 and common image formats work out of the box,
+through [bioio](https://github.com/bioio-devs/bioio). For other formats add
+the matching bioio reader, for example
+[bioio-bioformats](https://github.com/bioio-devs/bioio-bioformats):
+
+```sh
+uv tool install --python 3.12 "napari-ndev[all]" --with-executables-from napari --with bioio-bioformats
+pixi add --pypi bioio-bioformats
 ```
 
-Then launch napari with the nDev App widget open:
+The CZI and LIF readers (`bioio-czi`, `bioio-lif`) are GPL-3 licensed; the
+rest of napari-ndev is BSD-3.
 
-```bash
-napari -w napari-ndev "nDev App"
-```
+## For development
 
-The `napari-ndev` command does the same. Additional plugins installed via napari's plugin menu persist between sessions.
+Clone the package you want to work on and let pixi or uv make the
+environment from its `pyproject.toml`:
 
-To update:
-
-```bash
-uv tool upgrade napari-ndev
-```
-
-Alternatively, create a dedicated virtual environment:
-
-```bash
-uv venv
-# On Windows:
-.venv\Scripts\activate
-# On macOS/Linux:
-source .venv/bin/activate
-
-uv pip install napari-ndev[all]
-```
-
-## Install with pip
-
-**napari-ndev** is a pure Python package and can be installed with [pip](https://pip.pypa.io/) (recommended in a [managed environment](https://biapol.github.io/blog/mara_lampert/getting_started_with_mambaforge_and_python/readme.html)):
-
-```bash
-pip install napari-ndev[qtpy-backend]
-```
-
-This installs napari-ndev with napari and PyQt6 (the Qt backend).
-
-The easiest way to get started is to install all optional dependencies:
-
-```bash
-pip install napari-ndev[all]
-```
-
-After installation, launch napari with the nDev App widget open:
-
-```bash
-napari-ndev
-```
-
-### Optional Dependencies
-
-**napari-ndev** provides several optional dependency groups:
-
-- **`[qtpy-backend]`** - Includes `napari[pyqt6]` for the Qt GUI
-- **`[extras]`** - Additional napari plugins (napari-assistant, simpleitk-image-processing, segment-blobs-and-things-with-membranes)
-- **`[all]`** - Both of the above (recommended for most users)
-
-Install specific groups as needed:
-
-```bash
-pip install napari-ndev[extras]  # Just additional plugins
-```
-
-### Additional Image Format Support
-
-**napari-ndev** uses [ndevio](https://github.com/ndev-kit/ndevio) for image I/O, which relies on [bioio](https://github.com/bioio-devs/bioio) readers. Basic formats (TIFF, OME-TIFF, OME-Zarr, PNG, JPEG) work out of the box.
-
-For additional proprietary formats, install the appropriate bioio reader:
-
-```bash
-# CZI files (GPL-3 licensed)
-pip install bioio-czi
-
-# LIF files (GPL-3 licensed)
-pip install bioio-lif
-
-# Bio-Formats for many formats (functionality not guaranteed)
-pip install bioio-bioformats
-```
-
-**License Note:** Some bioio readers (like bioio-czi and bioio-lif) are GPL-3 licensed. If you install and use these, you must comply with GPL-3 license terms. See the [bioio documentation](https://bioio-devs.github.io/bioio/) for the full list of available readers.
-
-## Install with Pixi (For Development)
-
-[Pixi](https://pixi.sh) provides reproducible, cross-platform environments and is excellent for development.
-
-Clone the repository and use Pixi:
-
-```bash
-git clone https://github.com/ndev-kit/napari-ndev.git
+```sh
+git clone https://github.com/ndev-kit/napari-ndev
 cd napari-ndev
+pixi run napari-ndev   # or: uv run napari-ndev
+pixi run -e dev test   # or: uv run pytest
 ```
 
-Launch napari with the nDev App:
-
-```bash
-pixi run napari-ndev
-```
-
-Or install in editable mode and activate the environment:
-
-```bash
-pixi install              # Default environment with qtpy-backend
-pixi install -e dev       # Development environment with testing tools
-
-pixi shell                # Activate the environment
-napari                    # Run napari or any command
-```
-
-Run tests:
-
-```bash
-pixi run -e dev test
-```
-
-The pixi config in `pyproject.toml` defines several environments:
-
-- `default` - Minimal installation with qtpy-backend
-- `all` - All optional dependencies
-- `extras` - Additional napari plugins only
-- `dev` - Development environment with testing tools (pytest, ruff, pre-commit)
-
-### Development with uv
-
-For development with uv, clone the repository and create a virtual environment:
-
-```bash
-git clone https://github.com/ndev-kit/napari-ndev.git
-cd napari-ndev
-
-uv venv -p 3.13
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-uv pip install -e . --group dev
-```
-
-Run tests:
-
-```bash
-uv run pytest -v
-```
+[Contributing](contributing.md) has the rest.

@@ -3,7 +3,7 @@
 ## I2K 2024 workshop
 
 A hands-on tour of the ndev-kit, first given at the virtual I2K conference in
-2024. It takes about two hours and needs no programming.
+2024. It needs no programming.
 
 1. [Set up](00_setup.md): install napari and napari-ndev, and download the
    images.
