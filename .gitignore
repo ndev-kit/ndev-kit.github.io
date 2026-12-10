@@ -3,3 +3,12 @@
 !.pixi/config.toml
 
 *.egg-info/
+
+# built site
+site/
+
+# written by docs/_gen.py
+docs/.cache/
+docs/packages/*.md
+docs/examples/**/*.md
+docs/examples/**/*_files/

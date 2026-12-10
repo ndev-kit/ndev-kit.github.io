@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+  # Package pages show each package's README as released, so rebuild weekly
+  # to pick up new releases.
+  schedule:
+    - cron: "0 6 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,16 +22,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
+      - uses: actions/checkout@v6
+
       - uses: astral-sh/setup-uv@v7
         with:
+          python-version: "3.13"
           enable-cache: true
+
+      - name: Generate package and notebook pages
+        run: uv run python docs/_gen.py
 
       - name: Build
         run: |
-          uv run mkdocs build --strict
+          uv run zensical build --clean --strict
           touch site/.nojekyll
 
       # for docs-preview.yml, which deploys PR builds (it can't see the PR number)
@@ -41,17 +49,18 @@ jobs:
             pr-number
           include-hidden-files: true # (.nojekyll)
 
-  # push the built site to the gh-pages branch, keeping the PR previews
-  # that docs-preview.yml puts in pr-preview/ (except for closed PRs)
+  # zensical has no gh-deploy: push the built site to the gh-pages branch,
+  # keeping the PR previews that docs-preview.yml puts in pr-preview/
+  # (except for closed PRs)
   deploy:
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       # (not on PR close: pull_request_target is blocked by default in public
       # repos, and pull_request can't write to gh-pages for PRs from forks)

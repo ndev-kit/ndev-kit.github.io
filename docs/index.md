@@ -1,38 +1,94 @@
-# napari-ndev (nDev)
+---
+title: ndev-kit
+hide:
+  - toc
+---
 
-[![License BSD-3](https://img.shields.io/pypi/l/napari-ndev.svg?color=green)](https://github.com/TimMonko/napari-ndev/raw/main/LICENSE)
-[![PyPI](https://img.shields.io/pypi/v/napari-ndev.svg?color=green)](https://pypi.org/project/napari-ndev)
-[![Python Version](https://img.shields.io/pypi/pyversions/napari-ndev.svg?color=green)](https://python.org)
-[![tests](https://github.com/TimMonko/napari-ndev/workflows/tests/badge.svg)](https://github.com/TimMonko/napari-ndev/actions)
-[![codecov](https://codecov.io/gh/TimMonko/napari-ndev/branch/main/graph/badge.svg)](https://codecov.io/gh/TimMonko/napari-ndev)
-[![napari hub](https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/napari-ndev)](https://napari-hub.org/plugins/napari-ndev)
+# ndev-kit
 
-<img src="resources/images/nDev-logo-large.png" alt="nDev logo" width="400" style="display: block; margin: auto;">
+<div class="ndev-hero" markdown>
 
-A collection of widgets intended to serve any person seeking to process microscopy images from start to finish, *with no coding necessary*. `napari-ndev` was designed to address the **gap between the napari viewer and batch python scripting**.
+![ndev-kit](resources/images/nDev-logo-large.png)
 
-* Accepts **diverse image formats**, dimensionality, file size, and maintains key metadata.
-* Allows **advanced, arbitrary image processing** workflows to be used by novices.
-* **User-friendly** sparse annotation and batch training of **machine learning classifiers**.
-* Flexible label measurements, parsing of metadata, and summarization for **easily readable datasets**.
-* Designed for ease of use, modification, and reproducibility.
+**No-code bioimage analysis in napari, from the first image to the final table.**
 
-----------------------------------
+The ndev-kit is a set of [napari](https://napari.org) plugins and Python
+libraries that close the gap between looking at one image in the viewer and
+processing a whole experiment in batch.
 
-**Check out the [poster presented at BINA 2024](BINA_poster.md) for an overview of the plugins in action!**
+[Install](installation.md){ .md-button .md-button--primary }
+[Take the tutorial](tutorial/index.md){ .md-button }
+[Browse the packages](packages/index.md){ .md-button }
 
-**Also check out the [Virtual I2K 2024 Workshop](tutorial/00_setup.md) for an interactive tutorial to learn more!**
+</div>
 
-## Plugin Overview
+## What you can do with it
 
-1. **Image Utilities:** Intended for high-throuput image-labeling and management, while passing down important metadata. Allows opening image files and displaying in napari. Also reads metadata and allows customization prior to saving images and labels layers. Allows concatenation of image files and image layers for saving new images. Speeds up annotation by saving corresponding images and labels in designated folders. Also allows saving of shapes layers as labels in case shapes are being used as a region of interest.
-2. **Workflow Widget:** Batch pre-processing/processing images using [napari-workflows].
-3. **APOC Widget:** Utilizes the excellent accelerated-pixel-and-object-classification ([apoc]) in a similar fashion to [napari-apoc], but intended for batch training and prediction with a napari widget instead of scripting.
-    * **Custom Feature Set Widget:** Generate a featureset to be used with the APOC widget. Also allows quick application in the napari viewer to an image layer to see all the features.
-4. **Measure Widget:** Batch measurement of a label with optional corresponding image, label, and regions (ROIs) that can be used as an intensity image. Currently passed to `scikit-image.measure.regionprops`.
+1.  **Open almost any microscopy file.** `ndevio` reads CZI, LIF, ND2,
+    OME-TIFF, OME-Zarr and the other formats [bioio](https://github.com/bioio-devs/bioio)
+    supports, and hands napari the scale, units and channel names along with
+    the pixels.
+2.  **Annotate and tidy up images quickly.** Crop, pick channels, split
+    scenes and save image and label pairs with their metadata intact.
+3.  **Build a processing workflow by clicking**, then run it over a folder of
+    images without writing a script.
+4.  **Train a pixel or object classifier** from a few painted strokes, and
+    apply it in batch.
+5.  **Measure and summarize.** Measure every labelled object, attach the
+    treatments from a plate map or the file name, and get one tidy table.
 
-*The wide breadth of this plugin's scope is only made possible by the amazing libraries and plugins from the python and napari community, especially [Robert Haase](https://github.com/haesleinhuepf).*
+Every step that runs from a widget also runs from Python: the widgets are thin
+layers over libraries that have no napari and no Qt in them.
 
-[napari-workflows]: https://github.com/haesleinhuepf/napari-workflows
-[apoc]: https://github.com/haesleinhuepf/apoc
-[napari-apoc]: https://github.com/haesleinhuepf/napari-accelerated-pixel-and-object-classification
+## The packages
+
+<div class="grid cards" markdown>
+
+-   :lucide-layout-grid: **[napari-ndev](packages/napari-ndev.md)**
+
+    ---
+
+    The whole kit in one install, with the *nDev App* that gathers the
+    widgets in one place.
+
+-   :lucide-file-image: **[ndevio](packages/ndevio.md)**
+
+    ---
+
+    Read, write and manage images in napari, on top of bioio.
+
+-   :lucide-layers: **[nbatch](packages/nbatch.md)**
+
+    ---
+
+    Turn a function for one file into a batch over a folder, with logging,
+    progress and cancelling.
+
+-   :lucide-grid-3x3: **[platemapper](packages/platemapper.md)**
+
+    ---
+
+    Map the treatments of a microplate onto your measurements.
+
+-   :lucide-workflow: **[ndev-workflows](packages/ndev-workflows.md)**
+
+    ---
+
+    Save a processing workflow and run it again, in the viewer or in batch.
+
+</div>
+
+## Learn
+
+- New to napari or to Python? Start with the [beginner setup](beginner_setup.md).
+- The [I2K 2024 workshop](tutorial/index.md) walks through a full pipeline on
+  real images, with the data to download.
+- The [examples](examples/utilities/image_utilities.md) show each widget and
+  its Python equivalent.
+- The [poster from BINA 2024](BINA_poster.md) is the overview on one page.
+
+## Acknowledgements
+
+The ndev-kit stands on the work of the napari and scientific Python
+communities, and especially on the libraries and plugins of
+[Robert Haase](https://github.com/haesleinhuepf).

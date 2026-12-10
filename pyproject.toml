@@ -1,65 +1,50 @@
 [project]
-name = "docs"
-dynamic = ["version"]
-description = "Documentation site for ndev kit"
+name = "ndev-kit-docs"
+version = "0"
+description = "Documentation site for the ndev-kit"
 readme = "README.md"
-license = {file = "LICENSE"}
-authors = [
-  {name = "Tim Monko"},
-  {email = "timmonko@gmail.com"},
-]
-classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: BSD License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Scientific/Engineering :: Image Processing",
-]
-requires-python = ">=3.10"
-
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Tim Monko", email = "timmonko@gmail.com" }]
+requires-python = ">=3.11"
 dependencies = [
-    "mkdocs",
-    "mkdocs-autorefs",
-    "mkdocs-material",
-    "mkdocstrings",
-    "mkdocstrings-python",
-    "mkdocs-jupyter",
-    "mkdocs-pdf",
-    "mkdocs-spellcheck[all]",
-    "mkdocs-literate-nav",
-    "mkdocs-table-reader-plugin",
-    "mkdocs-multirepo-plugin",  # For fetching docs from multiple repos
+    "zensical>=0.1.1",
+    "mkdocstrings-python>=2.0.11",
+    # docs/_gen.py: notebooks to Markdown
+    "nbconvert>=7.16",
+    # `{{ read_csv(...) }}` in the tutorials
+    "pandas",
+    "tabulate",
+    # The packages whose API is documented. mkdocstrings reads their source
+    # from the environment, so no repo has to be cloned.
+    "ndevio",
+    "nbatch",
+    "platemapper",
 ]
 
 [dependency-groups]
-dev = [
-    "pre-commit",
-]
+dev = ["pre-commit"]
 
 [project.urls]
 "Bug Tracker" = "https://github.com/ndev-kit/ndev-kit.github.io/issues"
-"Documentation" = "https://github.com/ndev-kit/ndev-kit.github.io#README.md"
 "Source Code" = "https://github.com/ndev-kit/ndev-kit.github.io"
-"User Support" = "https://github.com/ndev-kit/ndev-kit.github.io/issues"
 
+[tool.uv]
+# A site, not a library: nothing to build or install.
+package = false
+
+# `pixi run serve` to preview the site, `pixi run build` to build it.
 [tool.pixi.workspace]
 channels = ["conda-forge"]
 platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
 
-[tool.pixi.pypi-dependencies]
-docs = { path = ".", editable = true }
+[tool.pixi.dependencies]
+python = "3.13.*"
 
 [tool.pixi.environments]
-default = { solve-group = "default" }
-dev = { features = ["dev"], solve-group = "default" }
+default = { features = ["dev"], solve-group = "default" }
 
 [tool.pixi.tasks]
-serve = { cmd = "mkdocs serve" }
-build = { cmd = "mkdocs build" }
+gen = { cmd = "python docs/_gen.py", description = "Write the package and notebook pages" }
+serve = { cmd = "zensical serve", depends-on = ["gen"], description = "Preview the site" }
+build = { cmd = "zensical build --clean --strict", depends-on = ["gen"], description = "Build the site" }
