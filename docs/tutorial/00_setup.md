@@ -17,7 +17,7 @@ Scale: 0.656um/pixel
 
 Channels:
 
-1. Hoescht 33342 (nuclei)
+1. Hoechst 33342 (nuclei)
 2. con A (endoplasmic reticulum)
 3. SYTO 14 (nucleic acids: nucleoli, cytoplasmic RNA)
 4. WGA + phalloidin (plasma membrane, golgi, and actin)
@@ -47,7 +47,7 @@ Channels:
 
 [**Download Images for Building a Pipeline Tutorial**](https://github.com/ndev-kit/resources/raw/refs/heads/main/image_archives/neuralprogenitors.zip)
 
-These images come from the Zhe Chen lab at the University of Minnesota. These come from a microscope that *very poorly* saves the images: the images are forced to be saved as RGB (dspite having only one channel in each image) and improper scaling metadata. The images available in this tutorial have already been concatenated and the metadata applied using the `Image Utilities`.
+These images come from the Zhe Chen lab at the University of Minnesota. These come from a microscope that *very poorly* saves the images: the images are forced to be saved as RGB (despite having only one channel in each image) and improper scaling metadata. The images available in this tutorial have already been concatenated and the metadata applied using the `Image Utilities`.
 
 Pax6 - Green; Tbr2 - Magenta
 

@@ -12,12 +12,13 @@ Three rules shape every package:
   done from Python, by calling a function that imports no napari and no Qt.
   A widget only gathers the inputs and shows the result.
 - **Each package does one job.** A package may depend on the ones below it,
-  never on its neighbours:
+  never on one above it:
 
     | Layer | Packages |
     | --- | --- |
     | The application | napari-ndev |
-    | One job each | ndevio, platemapper, ndev-workflows |
+    | Workflows | ndev-workflows |
+    | Images and plates | ndevio, platemapper |
     | Shared foundations | nbatch, ndev-themes |
 
 - **Settings are declared, not coded.** A package lists its settings in its
@@ -26,7 +27,8 @@ Three rules shape every package:
 
 ## Working on a package
 
-Every package uses [uv](https://docs.astral.sh/uv/) and the `src` layout:
+Every package uses the `src` layout, and works with
+[uv](https://docs.astral.sh/uv/):
 
 ```sh
 git clone https://github.com/ndev-kit/<package>
@@ -35,8 +37,11 @@ uv sync
 uv run pytest
 ```
 
-Open a pull request from a branch of your fork. The tests run on Windows,
-macOS and Linux, and a change in behaviour needs a test.
+(platemapper and ndev-themes keep their test tools in a `testing` extra:
+`uv run --extra testing pytest`.)
+
+Open a pull request from a branch of your fork. The tests run on every pull
+request, and a change in behaviour needs a test.
 
 ## Working on this site
 
@@ -54,7 +59,8 @@ With uv instead: `uv run python docs/_gen.py`, then `uv run zensical serve`.
 - A **package page** is that package's `README.md` as released on PyPI. To
   change one, edit the README in the package's own repository.
 - An **API page** is generated from the docstrings of the released package.
-  To add a package, add it to `pyproject.toml` and write a page in
-  `docs/api/` that names the module.
+  To add a package, add it to `pyproject.toml`, write a page in `docs/api/`
+  that names the module, and list the page in the `nav` of `zensical.toml`.
+  `pixi run test` checks that every public name is documented.
 - An **example** is a notebook in `docs/examples/`, shown with the outputs
   saved in it. Run the notebook before committing it.
