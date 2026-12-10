@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {# The site has its own light and dark schemes: ask Dark Reader not to
+     restyle it on top of them. #}
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light dark">
+{% endblock %}

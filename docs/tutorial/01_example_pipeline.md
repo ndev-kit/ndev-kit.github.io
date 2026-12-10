@@ -8,7 +8,7 @@ This Example Pipeline does not cover how `napari-ndev` is used for high-throughp
 
 We are going to start with the `Image Utilities` widget in order to concatenate the [CellPainting images](00_setup.md#cellpainting-images). This will show a common use of the Image Utilities plugin, wherein various file formats can be managed and saved in to a common OME-TIFF format, including channel names and physical pixel scaling.
 
-![Batch Concatenation](screenshots/batch-concatenate.gif)
+<video controls muted playsinline preload="none" width="100%" poster="../screenshots/batch-concatenate-poster.png" aria-label="Screen recording: concatenating the five channel files of each CellPainting image with the Image Utilities widget, in batch."><source src="screenshots/batch-concatenate.mp4" type="video/mp4"></video>
 
 1. `Choose Directory` selects where images will be saved.
 2. `Select files` individual or multiple files can be selected. Select the first 5 images (representing the 5 channels of 1 image).
@@ -21,7 +21,7 @@ We are going to start with the `Image Utilities` widget in order to concatenate 
 
 ### Investigate the images
 
-![Image Utilities](screenshots/image-concatenation.png)
+![napari with the Image Utilities widget: a concatenated Cell Painting image is open as five channel layers, the widget lists the channel names H33342, conA, SYTO14, WGA_Phall and MitoTDR with the scale, and reports that the files in the directory were batch concatenated.](screenshots/image-concatenation.png)
 
 If you want to investigate the raw images press `Open File(s)` this will open the original images with their known scale `(1,1,1)`. Each image will open as grayscale, and will not be layered.
 
@@ -33,7 +33,7 @@ Once images are in a format that is helpful for analysis, we can proceed with ot
 
 The goal for this workflow is to segment the nucleus, cell area (based on a voronoi tessellation of the nuclei), cytoplasm (cell area - nucleus), and the nucleoli. We will later measure the properties of these objects using the `Measure Widget`.
 
-![Workflow Example](screenshots/workflow-goals.png)
+![Four label images made by the workflow from one Cell Painting image: whole cells, cytoplasm with the nuclei cut out, nuclei, and nucleoli, each object in its own colour.](screenshots/workflow-goals.png)
 
 ## Using the Workflow Widget for Batch Processing
 
@@ -43,11 +43,11 @@ The goal for this workflow is to segment the nucleus, cell area (based on a voro
 
 Now, you will now see the UI automatically update to show the `roots` (input images of the Workflow file). Furthermore, these `roots` will be populated by the channel names of the images in the chosen directory. In this workflow there are three root images required: (1) `Root 0: cyto_membrane` is `WGA_Phall`, (2) `Root 1: nuclei` is `H33342`, and (3) `Root 2: nucleoli` is `SYTO14`.
 
-![Workflow-roots](screenshots/workflow-roots.png)
+![The Workflow widget after a batch run on 10 images, Roots tab: root 0 cyto-membrane is set to the WGA_Phall channel, root 1 nuclei to H33342, and root 2 nucleoli to SYTO14.](screenshots/workflow-roots.png)
 
 Next, switch to the `Tasks` tab. In this tab, the `leaves` or workflow tasks that sit at the terminals of task tree are automatically selected. However, we are also interested in visualizing the nuclei. So, hold control or command on your keyboard and also click `nuclei-labels` to add this task to the batch workflow. If all workflow tasks you are interested in are represented as `leaves` than you can even skip this tab!
 
-![Workflow-tasks](screenshots/workflow-tasks.png)
+![The Workflow widget, Tasks tab: of the workflow's twelve tasks, cell-labels, cyto-labels, nuclei-labels and nucleoli-labels are selected to be saved.](screenshots/workflow-tasks.png)
 
 Finally, press `Batch Workflow`. The `Image Directory` will be iterated through with the workflow. The Progress Bar will show updates and a log file will be saved to show the input parameters and progress of the batch processing, including any possible errors.
 
@@ -55,7 +55,7 @@ Finally, press `Batch Workflow`. The `Image Directory` will be iterated through 
 
 Just as we selected an additional task for the workflow, *any number* of tasks can be acquired from the workflow *and* if `Keep Original Images` is checked, these will also be saved in the resulting batch processed images. As such, the workflow widget can also be used to easily visualize intermediate steps of the Workflow to investigate how something was achieved and share that information. Below, napari is showing *every* original channel and *every* task in this workflow as a grid in napari; all of this is saved into one single file.
 
-![Workflow-all](screenshots/workflow-all.png)
+![napari in grid mode showing the original channels and the output of every task in the workflow, for one image.](screenshots/workflow-all.png)
 
 **Coming Soon:** the ability to use layers in the workflow as roots to do single image Workflows and adding them into napari immediately!
 
@@ -73,7 +73,7 @@ The `Measure Widget` seeks to address the most common usability cases for high-t
 
 ### Initial Batch Measurement with the Widget
 
-![Measure-batch](screenshots/measure-batch-settings.png)
+![The Measure widget, Region Props tab: label, image and output directories set, cell, cyto, nuclei and nucleoli labels selected with intensity images, and the properties label, area, intensity mean and solidity ticked. Measuring 10 images is done.](screenshots/measure-batch-settings.png)
 
 1. `Label Directory`: Select the directory containing the Labels you desire to measure -- in this case choose the directory from the `Workflow Widget`. This image file can contain any number of labels (or non-labels, but those should not be measured). Channels will populate both `Label Image` select and `Intensity Images`.
 2. `Image Directory`: An ***Optional*** directory -- choose the `ConcatenatedImages` directory to populate the original channel images to the `Intensity Images` select box.
@@ -92,7 +92,7 @@ The `Measure Widget` seeks to address the most common usability cases for high-t
 }
 ```
 
-![Batch-ID-regex](screenshots/measure-batch-id-regex.png)
+![The Measure widget, ID Regex tab: for the example ID plate1_A14_site1_Ch1, a dictionary of regular expressions pulls out the plate, well and site.](screenshots/measure-batch-id-regex.png)
 
 9. `Tx Map` tab. This dictionary maps well positions to an overall platemap. This time, the key remains the column identification, but then another dictionary is used to map the treatments inside, see below for example. The platemap is expected to be of standard configuration, but can include wells that are not imaged. First press 'Update Treatment ID Choices' to use the previous regex for Well ID. Select `well` for `Treatment ID` and `384` for `Number of Wells`. We are going to pretend the platemap has the following treatments:
 
@@ -109,7 +109,7 @@ The `Measure Widget` seeks to address the most common usability cases for high-t
 }
 ```
 
-![Batch-tx-map](screenshots/measure-batch-tx-map.png)
+![The Measure widget's ID Regex tab (this screenshot repeats the one above rather than showing the Tx Map tab).](screenshots/measure-batch-tx-map.png)
 
 10. Press the `Measure` button! We have all the options set to richly annotate our data with identifying info and treatments... in batch!
 
@@ -131,7 +131,7 @@ Next, `check` `Pivot Wider`. This will place each individual label channel in th
 
 Finally, press `Group Measurements` button! You now have the output dataset.
 
-![batch-group](screenshots/measure-group-settings.png)
+![The Grouping tab: a measured CSV selected, grouping by id, site, well and plate, counting labels, and aggregating area and intensity columns by mean, with Pivot Wider ticked.](screenshots/measure-group-settings.png)
 
 ### Make observations
 
