@@ -4,12 +4,9 @@ hide:
   - toc
 ---
 
-# ndev-kit
-
 <div class="ndev-hero" markdown>
 
-![ndev-kit logo](resources/images/ndev-kit-logo-light.svg#only-light)
-![ndev-kit logo](resources/images/ndev-kit-logo-dark.svg#only-dark)
+# ![ndev-kit](resources/images/ndev-kit-logo-light.svg#only-light) ![ndev-kit](resources/images/ndev-kit-logo-dark.svg#only-dark)
 
 **No-code bioimage analysis in napari, from the first image to the final table.**
 

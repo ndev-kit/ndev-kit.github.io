@@ -104,6 +104,15 @@
   max-width: min(22rem, 80%);
 }
 
+/* The logo is the page's h1 (its alt text is the heading) */
+.ndev-hero h1 {
+  margin: 0;
+}
+
+.ndev-hero h1 .headerlink {
+  display: none;
+}
+
 .ndev-hero p {
   font-size: 1.05rem;
   max-width: 40rem;
