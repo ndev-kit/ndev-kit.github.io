@@ -1,0 +1,37 @@
+/* ndev-kit colours: the teal and green of the logo. */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1d7a74;
+  --md-primary-fg-color--light: #2a9d94;
+  --md-primary-fg-color--dark: #145a55;
+  --md-accent-fg-color: #5a9a2f;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #145a55;
+  --md-primary-fg-color--light: #1d7a74;
+  --md-primary-fg-color--dark: #0e403c;
+  --md-accent-fg-color: #9bd66b;
+}
+
+/* Home page */
+.ndev-hero {
+  text-align: center;
+  margin: 1.5rem 0 2rem;
+}
+
+.ndev-hero img {
+  max-width: min(22rem, 80%);
+}
+
+.ndev-hero p {
+  font-size: 1.05rem;
+  max-width: 40rem;
+  margin: 0.8rem auto;
+}
+
+/* The line of version and links under a package page's title */
+.ndev-package-meta {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8rem;
+}
