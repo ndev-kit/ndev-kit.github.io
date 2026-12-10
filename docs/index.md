@@ -84,7 +84,6 @@ layers over libraries you can call from a script, with no viewer open.
   real images, with the data to download.
 - The [examples](examples/utilities/image_utilities.md) show each widget and
   its Python equivalent.
-- The [poster from BINA 2024](BINA_poster.md) is the overview on one page.
 
 ## Acknowledgements
 
