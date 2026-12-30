@@ -2009,12 +2009,18 @@
 
 <h1 id="setup-for-tutorial">Setup for Tutorial<a class="headerlink" href="#setup-for-tutorial" title="Permanent link">&para;</a></h1>
 <h2 id="installation-of-napari-and-napari-ndev">Installation of napari and napari-ndev<a class="headerlink" href="#installation-of-napari-and-napari-ndev" title="Permanent link">&para;</a></h2>
-<p>You have two options to download <code>napari</code> and <code>napari-ndev</code>. For users unfamiliar with using the command line and python, I would recommend following the instructions to install from UI at <a href="../../beginner_setup/">Beginner Setup</a>.</p>
-<p>If you are familiar with python, then I would recommend creating a new environment and to do a fresh installation with <code>napari-ndev[all]</code>. Further details available in <a href="../../installation/">Installation</a>.</p>
+<p>You have two options to download <code>napari</code> and <code>napari-ndev</code>. For users
+unfamiliar with using the command line and python, I would recommend following
+the instructions to install from UI at <a href="../../beginner_setup/">Beginner Setup</a>.</p>
+<p>If you are familiar with python, then I would recommend creating a new
+environment and to do a fresh installation with <code>napari-ndev[all]</code>. Further
+details available in <a href="../../installation/">Installation</a>.</p>
 <h2 id="download-tutorial-images-and-files">Download Tutorial Images and Files<a class="headerlink" href="#download-tutorial-images-and-files" title="Permanent link">&para;</a></h2>
 <h2 id="cellpainting-images">CellPainting Images<a class="headerlink" href="#cellpainting-images" title="Permanent link">&para;</a></h2>
-<p><a href="https://github.com/ndev-kit/resources/raw/refs/heads/main/image_archives/cellpainting.zip"><strong>Download Images for Example Pipeline</strong></a> Then, extract the files in the ZIP folder.
-The images come from the <a href="https://bbbc.broadinstitute.org/BBBC022/">Broad Bioimage Benchmark Collection</a>. Investigate the link for the description of the images.</p>
+<p><a href="https://github.com/ndev-kit/resources/raw/refs/heads/main/image_archives/cellpainting.zip"><strong>Download Images for Example Pipeline</strong></a>
+Then, extract the files in the ZIP folder. The images come from the
+<a href="https://bbbc.broadinstitute.org/BBBC022/">Broad Bioimage Benchmark Collection</a>.
+Investigate the link for the description of the images.</p>
 <p>Scale: 0.656um/pixel</p>
 <p>Channels:</p>
 <ol>
@@ -2027,11 +2033,19 @@ The images come from the <a href="https://bbbc.broadinstitute.org/BBBC022/">Broa
 <p><img alt="Cell Painting image: a dense field of cultured cells in five overlaid fluorescence channels, oval nuclei inside stained cytoplasm, with a gap of empty background. Scale bar 75." src="../screenshots/cellpainting-image.png" /></p>
 <h2 id="primaryneuron-images">PrimaryNeuron Images<a class="headerlink" href="#primaryneuron-images" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/ndev-kit/resources/raw/refs/heads/main/image_archives/primaryneurons.zip"><strong>Download Images for Easy Machine Learning Tutorial</strong></a></p>
-<p>These images come from my own work at the University of Minnesota in the Thomas Bastian lab. The primary neurons are derived from embryonic mouse brains, and grown for a few days in a dish. The goal is to study morphology and iron homeostasis as the neurons develop over time in conditions of iron deficiency. The images available in the tutorial are extracted from multi-scene CZI files (each original file has over 100 scenes) using the <code>Image Utilities</code> widget. Metadata from the CZI files was correct, so the widget automatically passes this downstream without any user input.</p>
+<p>These images come from my own work at the University of Minnesota in the Thomas
+Bastian lab. The primary neurons are derived from embryonic mouse brains, and
+grown for a few days in a dish. The goal is to study morphology and iron
+homeostasis as the neurons develop over time in conditions of iron deficiency.
+The images available in the tutorial are extracted from multi-scene CZI files
+(each original file has over 100 scenes) using the <code>Image Utilities</code> widget.
+Metadata from the CZI files was correct, so the widget automatically passes
+this downstream without any user input.</p>
 <p>Scale: 0.1241um/pixel</p>
 <p>Channels:</p>
 <ol>
-<li>AF647 - NCOA4 / nuclear coactivator 4 (a protein known to target ferritin for degradation)</li>
+<li>AF647 - NCOA4 / nuclear coactivator 4 (a protein known to target ferritin
+    for degradation)</li>
 <li>AF568 - Ferritin (the iron storage protein)</li>
 <li>AF488 - Phalloidin (stains actin filaments)</li>
 <li>DAPI (nuclei)</li>
@@ -2040,14 +2054,19 @@ The images come from the <a href="https://bbbc.broadinstitute.org/BBBC022/">Broa
 <p><img alt="Three cultured primary neurons on a dark background, cell bodies with branching neurites in several fluorescence channels; one neuron has a single long process. Scale bar 25." src="../screenshots/primaryneuron-image.png" /></p>
 <h2 id="neuralprogenitor-images">NeuralProgenitor Images<a class="headerlink" href="#neuralprogenitor-images" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/ndev-kit/resources/raw/refs/heads/main/image_archives/neuralprogenitors.zip"><strong>Download Images for Building a Pipeline Tutorial</strong></a></p>
-<p>These images come from the Zhe Chen lab at the University of Minnesota. These come from a microscope that <em>very poorly</em> saves the images: the images are forced to be saved as RGB (despite having only one channel in each image) and improper scaling metadata. The images available in this tutorial have already been concatenated and the metadata applied using the <code>Image Utilities</code>.</p>
+<p>These images come from the Zhe Chen lab at the University of Minnesota. These
+come from a microscope that <em>very poorly</em> saves the images: the images are
+forced to be saved as RGB (despite having only one channel in each image) and
+improper scaling metadata. The images available in this tutorial have already
+been concatenated and the metadata applied using the <code>Image Utilities</code>.</p>
 <p>Pax6 - Green; Tbr2 - Magenta</p>
 <p>Scale: 0.7548um/pixel</p>
 <p>Channels:</p>
 <ol>
 <li>PAX6 (a nuclear transcription factor identifying radial glia)</li>
 <li>PAX6-2 (a duplicate of PAX6, due to the way the microscope saves images)</li>
-<li>TBR2 (a nuclear transcription factor identifying intermediate progenitor cells)</li>
+<li>TBR2 (a nuclear transcription factor identifying intermediate progenitor
+    cells)</li>
 </ol>
 <p><img alt="Section of developing brain tissue in two channels (green and magenta), with a dense band of labelled cells lining the ventricle on the left that thins out towards the right. Scale bar 200." src="../screenshots/neuralprogenitor-image.png" /></p>
 

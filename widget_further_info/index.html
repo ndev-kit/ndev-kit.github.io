@@ -1945,14 +1945,44 @@
 
 <h1 id="further-info">Further Info<a class="headerlink" href="#further-info" title="Permanent link">&para;</a></h1>
 <h2 id="1-image-utilities">1. Image Utilities<a class="headerlink" href="#1-image-utilities" title="Permanent link">&para;</a></h2>
-<p>A quick and easy way to save annotations (a napari labels layer) and corresponding images to corresponding folders. Best if the images are opened with the <code>nDev</code> reader (using <a href="https://github.com/bioio-devs/bioio">bioio</a> under the hood) -- which can be as simple as drag and drop opening by setting the appropriate default reader for each file type in Preferences -&gt; Plugins--in order to utilize the metadata present for saving the image-label pairs.</p>
-<p>Quick uniform adjustments to a folder of images, saving the output. Currently supports selecting channels, slicing Z, cropping/downsampling in XY, and doing a max projection of the sliced/cropped image data. To be added: alternative projection types, slicing in T, and compatibility with non TCZYX images (but this is not a priority since <a href="https://github.com/bioio-devs/bioio">bioio</a> currently always extracts images as TCZYX even if a dim is only length 1.</p>
+<p>A quick and easy way to save annotations (a napari labels layer) and
+corresponding images to corresponding folders. Best if the images are opened
+with the <code>nDev</code> reader (using <a href="https://github.com/bioio-devs/bioio">bioio</a> under the hood) -- which can be as simple
+as drag and drop opening by setting the appropriate default reader for each
+file type in Preferences -&gt; Plugins--in order to utilize the metadata present
+for saving the image-label pairs.</p>
+<p>Quick uniform adjustments to a folder of images, saving the output. Currently
+supports selecting channels, slicing Z, cropping/downsampling in XY, and doing
+a max projection of the sliced/cropped image data. To be added: alternative
+projection types, slicing in T, and compatibility with non TCZYX images (but
+this is not a priority since <a href="https://github.com/bioio-devs/bioio">bioio</a> currently always extracts images as TCZYX
+even if a dim is only length 1.</p>
 <h2 id="2-workflow-widget">2. Workflow Widget<a class="headerlink" href="#2-workflow-widget" title="Permanent link">&para;</a></h2>
-<p>Batch pre-processing/processing images using <a href="https://github.com/haesleinhuepf/napari-workflows">napari-workflows</a>.  Images are processed outside the napari-viewer using <a href="https://github.com/bioio-devs/bioio">bioio</a> as both reader and writer. Prior to passing the images to napari-workflows, the user selects the correct images as the roots (inputs) and thus napari-workflows matches the processing to create the outputs. The advantage of using napari-workflows for batch processing is that it provides an incredibly flexible processing interface without writing a novel widget for small changes to processing steps like specific filters, segmentation, or measurements. Currently only intended for use with images as inputs and images as outputs from napari-workflows, though there is future potential to have other outputs possible, such as .csv measurement arrays.</p>
+<p>Batch pre-processing/processing images using <a href="https://github.com/haesleinhuepf/napari-workflows">napari-workflows</a>. Images are
+processed outside the napari-viewer using <a href="https://github.com/bioio-devs/bioio">bioio</a> as both reader and writer.
+Prior to passing the images to napari-workflows, the user selects the correct
+images as the roots (inputs) and thus napari-workflows matches the processing
+to create the outputs. The advantage of using napari-workflows for batch
+processing is that it provides an incredibly flexible processing interface
+without writing a novel widget for small changes to processing steps like
+specific filters, segmentation, or measurements. Currently only intended for
+use with images as inputs and images as outputs from napari-workflows, though
+there is future potential to have other outputs possible, such as .csv
+measurement arrays.</p>
 <h2 id="3-apoc-widget">3. APOC Widget<a class="headerlink" href="#3-apoc-widget" title="Permanent link">&para;</a></h2>
-<p>Utilizes the excellent accelerated-pixel-and-object-classification (<a href="https://github.com/haesleinhuepf/apoc">apoc</a>) in a similar fashion to <a href="https://github.com/haesleinhuepf/napari-accelerated-pixel-and-object-classification">napari-apoc</a>, but intended for batch training and prediction with a napari widget instead of scripting. Recognizes pre established feature set, and custom feature sets (a string of filters and radii) can be generated with a corresponding widget. Also contains a Custom Feature Set widget which allows application of all the features to a layer in the viewer, for improved visualization.</p>
+<p>Utilizes the excellent accelerated-pixel-and-object-classification (<a href="https://github.com/haesleinhuepf/apoc">apoc</a>) in
+a similar fashion to <a href="https://github.com/haesleinhuepf/napari-accelerated-pixel-and-object-classification">napari-apoc</a>, but intended for batch training and
+prediction with a napari widget instead of scripting. Recognizes pre
+established feature set, and custom feature sets (a string of filters and
+radii) can be generated with a corresponding widget. Also contains a Custom
+Feature Set widget which allows application of all the features to a layer in
+the viewer, for improved visualization.</p>
 <h2 id="4-measure-widget">4. Measure Widget<a class="headerlink" href="#4-measure-widget" title="Permanent link">&para;</a></h2>
-<p>Batch measurements using <a href="https://scikit-image.org/">scikit-image</a>'s <a href="https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops">regionprops</a>. This can measure features of a label such as area, eccentricity, and more but also can measure various intensity metrics. Attempts to support post-processing of measurements, grouping, and more to make downstream analyses easier for users. Will be updated in the future to include <a href="https://github.com/PolusAI/nyxus">nyxus</a>.</p>
+<p>Batch measurements using <a href="https://scikit-image.org/">scikit-image</a>'s <a href="https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops">regionprops</a>. This can measure
+features of a label such as area, eccentricity, and more but also can measure
+various intensity metrics. Attempts to support post-processing of measurements,
+grouping, and more to make downstream analyses easier for users. Will be
+updated in the future to include <a href="https://github.com/PolusAI/nyxus">nyxus</a>.</p>
 
 
 

@@ -1862,15 +1862,21 @@
 
 
 <h1 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h1>
-<p>The ndev-kit is developed in the open at <a href="https://github.com/ndev-kit">github.com/ndev-kit</a>,
-one repository per package. Bug reports, questions and pull requests are all
-welcome; open them on the repository of the package they concern.</p>
+<p>The ndev-kit is developed in the open at
+<a href="https://github.com/ndev-kit">github.com/ndev-kit</a>, one repository per package.
+Bug reports, questions and pull requests are all welcome; open them on the
+repository of the package they concern.</p>
+<p>Everyone taking part is expected to follow our
+<a href="https://github.com/ndev-kit/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>.
+Report problems to <a href="https://github.com/TimMonko">Tim Monko</a>.</p>
 <h2 id="how-the-kit-is-put-together">How the kit is put together<a class="headerlink" href="#how-the-kit-is-put-together" title="Permanent link">&para;</a></h2>
 <p>Three rules shape every package:</p>
 <ul>
-<li><strong>Logic and widgets are kept apart.</strong> Anything a widget can do can also be
+<li>
+<p><strong>Logic and widgets are kept apart.</strong> Anything a widget can do can also be
   done from Python, by calling a function that imports no napari and no Qt.
-  A widget only gathers the inputs and shows the result.</li>
+  A widget only gathers the inputs and shows the result.</p>
+</li>
 <li>
 <p><strong>Each package does one job.</strong> A package may depend on the ones below it,
   never on one above it:</p>
@@ -1927,6 +1933,10 @@ notebook pages are generated first, by <code>docs/_gen.py</code>:</p>
 </span><span id="__span-1-3">pixi<span class="w"> </span>run<span class="w"> </span>serve
 </span></code></pre></div>
 <p>With uv instead: <code>uv run python docs/_gen.py</code>, then <code>uv run zensical serve</code>.</p>
+<p><a href="https://prek.j178.dev">prek</a> formats and lints the Python and Markdown, and
+checks spelling. Run it on everything with <code>pixi run lint</code>, or on every commit
+after <code>uv run prek install</code>. pre-commit.ci runs the same hooks on pull
+requests.</p>
 <ul>
 <li>A <strong>package page</strong> is that package's <code>README.md</code> as released on PyPI. To
   change one, edit the README in the package's own repository.</li>
