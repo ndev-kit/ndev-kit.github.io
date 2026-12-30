@@ -1,0 +1,45 @@
+# Run by pre-commit.ci on every PR, and locally with prek: https://prek.j178.dev
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+    - id: fix-byte-order-marker
+    - id: check-added-large-files
+    - id: check-case-conflict
+    - id: check-merge-conflict
+    - id: check-symlinks
+    - id: check-yaml
+      exclude: ^docs/examples/ # napari-workflows files, with Python tags
+    - id: check-toml
+    - id: debug-statements
+    - id: end-of-file-fixer
+      exclude: \.svg$|^docs/examples/.*\.(csv|yaml)$|\.log\.txt$
+    - id: mixed-line-ending
+    - id: trailing-whitespace
+      exclude: \.(md|svg|csv)$
+
+- repo: https://github.com/codespell-project/codespell
+  # configured in pyproject.toml
+  rev: v2.4.3
+  hooks:
+    - id: codespell
+
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.17.8
+  hooks:
+    - id: ruff-check
+      types_or: [python, pyi]
+      args: [--fix]
+    - id: ruff-format
+      types_or: [python, pyi]
+
+- repo: https://github.com/rvben/rumdl-pre-commit
+  rev: v0.4.5
+  hooks:
+    # additional_dependencies puts ruff on PATH for the code-block tools enabled in
+    # .rumdl.toml. Keep this pin in step with the ruff-pre-commit rev above.
+    - id: rumdl-fmt
+      additional_dependencies: [ruff==0.17.8]
+
+default_language_version:
+  python: python3.13

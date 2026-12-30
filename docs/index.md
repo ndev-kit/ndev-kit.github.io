@@ -8,7 +8,8 @@ hide:
 
 # ![ndev-kit](resources/images/ndev-kit-logo-light.svg#only-light) ![ndev-kit](resources/images/ndev-kit-logo-dark.svg#only-dark)
 
-**No-code bioimage analysis in napari, from the first image to the final table.**
+**No-code bioimage analysis in napari, from the first image to the final
+table.**
 
 The ndev-kit is a set of [napari](https://napari.org) plugins and Python
 libraries that close the gap between looking at one image in the viewer and
@@ -78,7 +79,8 @@ layers over libraries you can call from a script, with no viewer open.
 
 ## Learn
 
-- New to napari or to Python? Start with the [beginner setup](beginner_setup.md).
+- New to napari or to Python? Start with the
+    [beginner setup](beginner_setup.md).
 - The [I2K 2024 workshop](tutorial/index.md) walks through a full pipeline on
   real images, with the data to download.
 - The [examples](examples/utilities/image_utilities.md) show each widget and

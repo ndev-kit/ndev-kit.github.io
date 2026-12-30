@@ -70,7 +70,7 @@ def pypi_info(name: str) -> dict:
     cached = CACHE / f'{name}.json'
     url = f'https://pypi.org/pypi/{name}/json'
     try:
-        with urllib.request.urlopen(url, timeout=20) as response:  # noqa: S310
+        with urllib.request.urlopen(url, timeout=20) as response:
             info = json.load(response)['info']
     except (urllib.error.URLError, TimeoutError, KeyError) as error:
         if not cached.exists():
@@ -156,8 +156,7 @@ def packages_index(rows: list[tuple[Package, dict]]) -> str:
             f'    {blurb}\n'
         )
     return (
-        GENERATED_NOTE
-        + '# Packages\n\n'
+        GENERATED_NOTE + '# Packages\n\n'
         'ndev-kit is a set of small packages that each do one job. '
         '`napari-ndev` is the application; the others can be installed on '
         'their own, and each works from a script. nbatch and platemapper do '

@@ -1,8 +1,13 @@
 # Contributing
 
-The ndev-kit is developed in the open at [github.com/ndev-kit](https://github.com/ndev-kit),
-one repository per package. Bug reports, questions and pull requests are all
-welcome; open them on the repository of the package they concern.
+The ndev-kit is developed in the open at
+[github.com/ndev-kit](https://github.com/ndev-kit), one repository per package.
+Bug reports, questions and pull requests are all welcome; open them on the
+repository of the package they concern.
+
+Everyone taking part is expected to follow our
+[Code of Conduct](https://github.com/ndev-kit/.github/blob/main/CODE_OF_CONDUCT.md).
+Report problems to [Tim Monko](https://github.com/TimMonko).
 
 ## How the kit is put together
 
@@ -11,6 +16,7 @@ Three rules shape every package:
 - **Logic and widgets are kept apart.** Anything a widget can do can also be
   done from Python, by calling a function that imports no napari and no Qt.
   A widget only gathers the inputs and shows the result.
+
 - **Each package does one job.** A package may depend on the ones below it,
   never on one above it:
 
@@ -55,6 +61,11 @@ pixi run serve
 ```
 
 With uv instead: `uv run python docs/_gen.py`, then `uv run zensical serve`.
+
+[prek](https://prek.j178.dev) formats and lints the Python and Markdown, and
+checks spelling. Run it on everything with `pixi run lint`, or on every commit
+after `uv run prek install`. pre-commit.ci runs the same hooks on pull
+requests.
 
 - A **package page** is that package's `README.md` as released on PyPI. To
   change one, edit the README in the package's own repository.

@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pre-commit", "pytest"]
+dev = ["prek", "pytest"]
 
 [project.urls]
 "Bug Tracker" = "https://github.com/ndev-kit/ndev-kit.github.io/issues"
@@ -49,3 +49,29 @@ gen = { cmd = "python docs/_gen.py", description = "Write the package and notebo
 serve = { cmd = "zensical serve", depends-on = ["gen"], description = "Preview the site" }
 build = { cmd = "zensical build --clean --strict", depends-on = ["gen"], description = "Build the site" }
 test = { cmd = "pytest tests", description = "Check every public name has API docs" }
+lint = { cmd = "prek run --all-files", description = "Lint and format everything" }
+
+[tool.codespell]
+skip = "*.csv,*.ipynb,*.lock,*.svg"
+
+[tool.ruff]
+line-length = 79
+format.quote-style = "single"
+lint.select = [
+    "E", "F", "W", # flake8
+    "UP", # pyupgrade
+    "I", # isort
+    "BLE", # flake8-blind-exception
+    "B", # flake8-bugbear
+    "A", # flake8-builtins
+    "C4", # flake8-comprehensions
+    "ISC", # flake8-implicit-str-concat
+    "G", # flake8-logging-format
+    "PIE", # flake8-pie
+    "SIM", # flake8-simplify
+    "RUF", # ruff specific rules
+]
+lint.ignore = [
+    "E501", # line too long, handled by formatter
+]
+fix = true

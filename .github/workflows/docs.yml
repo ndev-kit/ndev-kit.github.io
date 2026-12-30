@@ -53,8 +53,7 @@ jobs:
           include-hidden-files: true # (.nojekyll)
 
   # zensical has no gh-deploy: push the built site to the gh-pages branch,
-  # keeping the PR previews that docs-preview.yml puts in pr-preview/
-  # (except for closed PRs)
+  # keeping the previews of open PRs that docs-preview.yml puts in pr-preview/
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
@@ -65,26 +64,18 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # Leaving a closed PR out of `clean-exclude` below removes its preview, in
+      # the same push as the site: with two pushes, GitHub cancels the first
+      # Pages build and marks it as failed.
       # (not on PR close: pull_request_target is blocked by default in public
       # repos, and pull_request can't write to gh-pages for PRs from forks)
-      - name: Remove the previews of closed PRs
+      - name: List the previews of open PRs
+        id: previews
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git fetch --depth=1 origin gh-pages || exit 0
-          git worktree add --quiet --detach "$RUNNER_TEMP/gh-pages" FETCH_HEAD
-          cd "$RUNNER_TEMP/gh-pages"
-          for dir in pr-preview/pr-*/; do
-            [ -d "$dir" ] || continue
-            number=${dir#pr-preview/pr-}
-            state=$(gh pr view "${number%/}" --json state -q .state) || continue
-            [ "$state" = OPEN ] || git rm -rq "$dir"
-          done
-          git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Remove the docs previews of closed PRs"
-          git push origin HEAD:gh-pages
+          keep=$(gh pr list --state open --limit 1000 --json number -q '.[] | "pr-preview/pr-\(.number)/"')
+          { echo "keep<<EOF"; echo "$keep"; echo "EOF"; } >> "$GITHUB_OUTPUT"
 
       - uses: actions/download-artifact@v7
         with:
@@ -96,4 +87,4 @@ jobs:
       - uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: artifact/site
-          clean-exclude: pr-preview/
+          clean-exclude: ${{ steps.previews.outputs.keep }}

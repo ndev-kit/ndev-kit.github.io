@@ -26,7 +26,9 @@ def _resolve(path: str) -> Any:
 
 
 DOCUMENTED = [
-    path for md in API.glob('*.md') for path in DIRECTIVE.findall(md.read_text())
+    path
+    for md in API.glob('*.md')
+    for path in DIRECTIVE.findall(md.read_text())
 ]
 PACKAGES = sorted({path.split('.')[0] for path in DOCUMENTED})
 

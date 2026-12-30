@@ -1,0 +1,35 @@
+# rumdl markdown linter and formatter
+# https://github.com/rvben/rumdl
+
+[global]
+flavor = "mkdocs" # Zensical reads the same Markdown
+respect-gitignore = true
+
+disable = [
+  "MD030",  # wants one space after a list marker, but Python-Markdown needs nested blocks indented by 4
+  "MD057",  # links to pages that docs/_gen.py writes don't exist yet; `zensical build --strict` checks links
+]
+
+[MD013]
+line-length = 79
+reflow = true
+code-blocks = false
+code-spans = false
+math-blocks = false
+heading-line-length = 0
+
+[MD025]
+front-matter-title = "" # `title` sets the browser tab, the page still needs its heading
+
+[MD033]
+allowed-elements = ["div", "source", "video"]
+
+[code-block-tools]
+enabled = true
+on-error = "warn"
+on-missing-tool-binary = "fail"
+
+[code-block-tools.languages]
+# A formatter in the `lint` slot is a formatting check: `rumdl check` reports an
+# unformatted block without rewriting it, and `rumdl fmt` rewrites it.
+python = { lint = ["ruff:format"], format = ["ruff:format"] }
